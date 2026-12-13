@@ -16,4 +16,15 @@ public interface IAuditLogReadService
         int page,
         int pageSize,
         CancellationToken ct = default);
+
+    /// <summary>
+    /// Finds one entry with its change tree.
+    /// </summary>
+    /// <param name="id">Entry id</param>
+    /// <param name="tenantId">Tenant the entry must belong to; empty for any</param>
+    /// <returns>The entry, or null when it is not visible</returns>
+    Task<AuditLog?> FindAsync(
+        Guid id,
+        Guid? tenantId,
+        CancellationToken ct = default);
 }
