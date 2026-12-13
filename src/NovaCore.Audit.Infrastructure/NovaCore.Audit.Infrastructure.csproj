@@ -21,4 +21,9 @@
     <PackageReference Include="MongoDB.Driver" />
   </ItemGroup>
 
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="NovaCore.Audit.UnitTests" />
+  </ItemGroup>
+
 </Project>
