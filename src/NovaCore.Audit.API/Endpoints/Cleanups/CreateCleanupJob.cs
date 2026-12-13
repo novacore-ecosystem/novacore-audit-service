@@ -1,0 +1,43 @@
+using NovaCore.Audit.Application.Features.Cleanups.Commands.CreateCleanupJob;
+using NovaCore.Audit.Application.Features.Cleanups.DTOs;
+
+namespace NovaCore.Audit.API.Endpoints.Cleanups;
+
+public sealed record CreateCleanupJobRequest(
+    string Name,
+    int RetentionDays,
+    string? Service,
+    Guid? TenantId,
+    string? RootEntityType,
+    string? Schedule,
+    bool Enabled);
+
+public sealed class CreateCleanupJobEndpoint : ICarterModule
+{
+    public void AddRoutes(IEndpointRouteBuilder app)
+    {
+        app.MapPost("/cleanup-jobs", async (
+            [FromBody] CreateCleanupJobRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var rule = new CleanupJobRule
+            {
+                Name = request.Name,
+                RetentionDays = request.RetentionDays,
+                Service = request.Service,
+                TenantId = request.TenantId,
+                RootEntityType = request.RootEntityType,
+                Schedule = request.Schedule,
+            };
+            var command = new CreateCleanupJobCommand(rule, request.Enabled);
+            var id = await sender.Send(command, ct);
+            return ApiResponse<Guid>.Ok(id);
+        })
+        .WithTags("Cleanups")
+        .RequirePermissions(AuditPermissions.AuditLog.Manage)
+        .WithSummary("Audit_CreateCleanupJob")
+        .WithDisplayName("Create Cleanup Job API")
+        .Produces<ApiResponse<Guid>>();
+    }
+}
