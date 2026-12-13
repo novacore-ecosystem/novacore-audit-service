@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: nova-prod
+
+resources:
+  - ../../../base/api
+  - ingress.yaml
+
+components:
+  - ../vault
+
+# More replicas are safe: they share the consumer group and one of them holds the cleanup job
+replicas:
+  - name: audit-service
+    count: 2
+
+images:
+  - name: audit-service
+    newName: ghcr.io/novacore-ecosystem/audit-service
+    # Set to the released version; never deploy a moving tag
+    newTag: 0.1.0

@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: nova-dev
+
+resources:
+  - ../../../base/api
+  - ingress.yaml
+
+components:
+  - ../vault
+
+replicas:
+  - name: audit-service
+    count: 1
+
+images:
+  - name: audit-service
+    newName: ghcr.io/novacore-ecosystem/audit-service
+    newTag: dev

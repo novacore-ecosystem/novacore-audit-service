@@ -1,0 +1,42 @@
+# Only the REST routes are public; health and Swagger stay inside the cluster
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: audit-service
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: ["audit.prod.example.com"]
+      secretName: audit-service-tls
+  rules:
+    - host: audit.prod.example.com
+      http:
+        paths:
+          - path: /audit-logs
+            pathType: Prefix
+            backend:
+              service:
+                name: audit-service
+                port:
+                  name: http
+          - path: /cleanup-jobs
+            pathType: Prefix
+            backend:
+              service:
+                name: audit-service
+                port:
+                  name: http
+          - path: /cleanup-runs
+            pathType: Prefix
+            backend:
+              service:
+                name: audit-service
+                port:
+                  name: http
+          - path: /deadletters
+            pathType: Prefix
+            backend:
+              service:
+                name: audit-service
+                port:
+                  name: http
