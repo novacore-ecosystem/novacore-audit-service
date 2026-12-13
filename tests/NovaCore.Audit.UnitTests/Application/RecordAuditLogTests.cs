@@ -27,14 +27,14 @@ public sealed class RecordAuditLogTests
     }
 
     [Fact]
-    public async Task Handle_FallsBackToTheEventAndTheSource()
+    public async Task Handle_FallsBackToTheActorOfTheEvent()
     {
         var command = Command(Node("User", 0, []), new AuditMetadata { Actor = "from-event" }, null);
 
         var entry = await RecordAsync(command);
 
         entry.Actor.ShouldBe("from-event");
-        entry.Service.ShouldBe("account-service");
+        entry.Service.ShouldBeNull();
     }
 
     [Fact]
@@ -77,7 +77,6 @@ public sealed class RecordAuditLogTests
 
         return new RecordAuditLogCommand(
             Guid.NewGuid(),
-            "account-service",
             Guid.NewGuid(),
             null,
             actorId,

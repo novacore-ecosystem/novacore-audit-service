@@ -17,7 +17,7 @@ public sealed class RecordAuditLogHandler(
             Id = request.Id,
             TenantId = request.TenantId,
             AppId = request.AppId,
-            Service = metadata?.Service ?? request.Source,
+            Service = metadata?.Service,
             Actor = request.ActorId ?? metadata?.Actor,
             CorrelationId = message.CorrelationId,
             Metadata = ToMetadata(metadata),
