@@ -27,4 +27,17 @@ public interface IAuditLogReadService
         Guid id,
         Guid? tenantId,
         CancellationToken ct = default);
+
+    /// <summary>
+    /// Lists entries with their change trees, newest first.
+    /// </summary>
+    /// <param name="filter">Filter</param>
+    /// <param name="page">Page number from 1</param>
+    /// <param name="pageSize">Entries per page</param>
+    /// <returns>One page of entries</returns>
+    Task<PaginatedResult<AuditLog>> SearchWithChangesAsync(
+        AuditLogFilter filter,
+        int page,
+        int pageSize,
+        CancellationToken ct = default);
 }
