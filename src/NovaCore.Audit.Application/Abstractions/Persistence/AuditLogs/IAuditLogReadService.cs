@@ -49,4 +49,13 @@ public interface IAuditLogReadService
     Task<AuditLogFacetsDto> GetFacetsAsync(
         Guid? tenantId,
         CancellationToken ct = default);
+
+    /// <summary>
+    /// Counts the entries matching a filter by action, service, record type and day.
+    /// </summary>
+    /// <param name="filter">Filter</param>
+    /// <returns>The counts</returns>
+    Task<AuditLogStatisticsDto> GetStatisticsAsync(
+        AuditLogFilter filter,
+        CancellationToken ct = default);
 }
