@@ -40,4 +40,13 @@ public interface IAuditLogReadService
         int page,
         int pageSize,
         CancellationToken ct = default);
+
+    /// <summary>
+    /// Lists the values entries can be filtered by.
+    /// </summary>
+    /// <param name="tenantId">Tenant to look at; empty for all</param>
+    /// <returns>The values</returns>
+    Task<AuditLogFacetsDto> GetFacetsAsync(
+        Guid? tenantId,
+        CancellationToken ct = default);
 }
