@@ -14,6 +14,7 @@
     <PackageReference Include="NovaCore.BuildingBlock.Messaging.Kafka" />
     <PackageReference Include="NovaCore.BuildingBlock.Messaging.Inbox" />
     <PackageReference Include="NovaCore.BuildingBlock.Messaging.Mongo" />
+    <PackageReference Include="NovaCore.BuildingBlock.Messaging.Outbox" />
     <PackageReference Include="NovaCore.BuildingBlock.BackgroundJobs" />
     <PackageReference Include="NovaCore.BuildingBlock.BackgroundJobs.Mongo" />
     <PackageReference Include="NovaCore.BuildingBlock.Grpc" />
