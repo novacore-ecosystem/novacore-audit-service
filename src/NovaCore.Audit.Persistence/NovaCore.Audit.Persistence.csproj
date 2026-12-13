@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\NovaCore.Audit.Domain\NovaCore.Audit.Domain.csproj" />
+    <ProjectReference Include="..\NovaCore.Audit.Application\NovaCore.Audit.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NovaCore.BuildingBlock.Mongo" />
+    <PackageReference Include="NovaCore.BuildingBlock.Persistence.Mongo" />
+    <PackageReference Include="MongoDB.Driver" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\NovaCore.Audit.API\NovaCore.Audit.API.csproj" />
+    <ProjectReference Include="..\..\src\NovaCore.Audit.Application\NovaCore.Audit.Application.csproj" />
+    <ProjectReference Include="..\..\src\NovaCore.Audit.DbMigrator\NovaCore.Audit.DbMigrator.csproj" />
+    <ProjectReference Include="..\..\src\NovaCore.Audit.Domain\NovaCore.Audit.Domain.csproj" />
+    <ProjectReference Include="..\..\src\NovaCore.Audit.Infrastructure\NovaCore.Audit.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\NovaCore.Audit.Persistence\NovaCore.Audit.Persistence.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NSubstitute" />
+    <PackageReference Include="Shouldly" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+</Project>

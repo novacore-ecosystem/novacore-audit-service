@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NovaCore.Audit.Persistence\NovaCore.Audit.Persistence.csproj" />
+    <ProjectReference Include="..\NovaCore.Audit.Infrastructure\NovaCore.Audit.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NovaCore.BuildingBlock.Migration" />
+    <PackageReference Include="NovaCore.BuildingBlock.Messaging.Outbox" />
+    <PackageReference Include="NovaCore.BuildingBlock.Messaging.Mongo" />
+    <PackageReference Include="NovaCore.BuildingBlock.Messaging.Kafka" />
+    <PackageReference Include="NovaCore.BuildingBlock.Contract" />
+    <PackageReference Include="NovaCore.BuildingBlock.Vault" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\NovaCore.Audit.Domain\NovaCore.Audit.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NovaCore.BuildingBlock.Application" />
+    <PackageReference Include="NovaCore.BuildingBlock.SharedKernel" />
+    <PackageReference Include="Cronos" />
+  </ItemGroup>
+
+</Project>
