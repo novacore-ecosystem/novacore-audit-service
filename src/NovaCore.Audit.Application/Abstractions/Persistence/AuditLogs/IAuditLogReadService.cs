@@ -58,4 +58,10 @@ public interface IAuditLogReadService
     Task<AuditLogStatisticsDto> GetStatisticsAsync(
         AuditLogFilter filter,
         CancellationToken ct = default);
+
+    /// <summary>
+    /// Measures how much room the whole log takes.
+    /// </summary>
+    /// <returns>Size and age of the log</returns>
+    Task<AuditStorageDto> GetStorageAsync(CancellationToken ct = default);
 }
