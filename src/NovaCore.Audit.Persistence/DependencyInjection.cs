@@ -1,7 +1,15 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 using NovaCore.BuildingBlock.Persistence.Mongo.DependencyInjection;
+
+using NovaCore.Audit.Application.Abstractions.Persistence.AuditLogs;
+using NovaCore.Audit.Application.Abstractions.Persistence.Cleanups;
+using NovaCore.Audit.Persistence.Contexts.AuditLogs.Read;
+using NovaCore.Audit.Persistence.Contexts.AuditLogs.Write;
+using NovaCore.Audit.Persistence.Contexts.Cleanups.Read;
+using NovaCore.Audit.Persistence.Contexts.Cleanups.Write;
 
 namespace NovaCore.Audit.Persistence;
 
@@ -24,6 +32,15 @@ public static class DependencyInjection
         var database = configuration["Mongo:Database"] ?? _defaultDatabase;
 
         services.AddPersistenceMongoContext<AuditMongoContext>(connectionString, database);
+        services.TryAddSingleton(TimeProvider.System);
+
+        services.AddScoped<IAuditLogReadService, AuditLogReadService>();
+        services.AddScoped<IAuditLogWriteService, AuditLogWriteService>();
+        services.AddScoped<IAuditLogPurgeService, AuditLogPurgeService>();
+        services.AddScoped<ICleanupJobReadService, CleanupJobReadService>();
+        services.AddScoped<ICleanupJobWriteService, CleanupJobWriteService>();
+        services.AddScoped<ICleanupRunReadService, CleanupRunReadService>();
+        services.AddScoped<ICleanupRunWriteService, CleanupRunWriteService>();
 
         return services;
     }
