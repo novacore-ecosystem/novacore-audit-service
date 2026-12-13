@@ -1,0 +1,53 @@
+using NovaCore.Audit.Application.Features.AuditLogs.DTOs;
+using NovaCore.Audit.Application.Features.AuditLogs.Queries.ListAuditLogs;
+using NovaCore.BuildingBlock.Messaging.Audit;
+
+namespace NovaCore.Audit.API.Endpoints.AuditLogs;
+
+public sealed class ListAuditLogsEndpoint : ICarterModule
+{
+    public void AddRoutes(IEndpointRouteBuilder app)
+    {
+        app.MapGet("/audit-logs", async (
+            [FromQuery] Guid? tenantId,
+            [FromQuery] Guid? appId,
+            [FromQuery] string? service,
+            [FromQuery] string? rootType,
+            [FromQuery] string? rootId,
+            [FromQuery] AuditAction? action,
+            [FromQuery] string? actor,
+            [FromQuery] string? correlationId,
+            [FromQuery] DateTime? from,
+            [FromQuery] DateTime? to,
+            [FromQuery] int? page,
+            [FromQuery] int? pageSize,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var filter = new AuditLogFilter
+            {
+                TenantId = tenantId,
+                AppId = appId,
+                Service = service,
+                RootEntityType = rootType,
+                RootEntityId = rootId,
+                Action = action,
+                Actor = actor,
+                CorrelationId = correlationId,
+                From = from,
+                To = to,
+            };
+            var query = new ListAuditLogsQuery(
+                filter,
+                page ?? 1,
+                pageSize ?? 20);
+            var response = await sender.Send(query, ct);
+            return ApiResponse<PaginatedResult<AuditLogListItemDto>>.Ok(response);
+        })
+        .WithTags("AuditLogs")
+        .RequirePermissions(AuditPermissions.AuditLog.View)
+        .WithSummary("Audit_ListAuditLogs")
+        .WithDisplayName("List Audit Logs API")
+        .Produces<ApiResponse<PaginatedResult<AuditLogListItemDto>>>();
+    }
+}
