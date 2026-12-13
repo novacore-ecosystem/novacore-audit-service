@@ -1,0 +1,6 @@
+{
+  "added": [
+    { "key": "audit:view", "group": "audit", "providers": ["Role", "User"] },
+    { "key": "audit:manage", "group": "audit", "providers": ["Role", "User"] }
+  ]
+}
