@@ -1,13 +1,13 @@
 using NovaCore.Audit.Application.Features.AuditLogs.DTOs;
 using NovaCore.Audit.Application.Features.AuditLogs.Queries.GetAuditLog;
 
-namespace NovaCore.Audit.API.Endpoints.AuditLogs;
+namespace NovaCore.Audit.API.Endpoints.AuditLogs.Admin;
 
 public sealed class GetAuditLogEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/audit-logs/{id:guid}", async (
+        app.MapGet("/admin/audit-logs/{id:guid}", async (
             [FromRoute] Guid id,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
@@ -16,7 +16,7 @@ public sealed class GetAuditLogEndpoint : ICarterModule
             var response = await sender.Send(query, ct);
             return ApiResponse<AuditLogDto>.Ok(response);
         })
-        .WithTags("AuditLogs")
+        .WithTags("AuditLogs (Admin)")
         .RequirePermissions(AuditPermissions.AuditLog.View)
         .WithSummary("Audit_GetAuditLog")
         .WithDisplayName("Get Audit Log API")

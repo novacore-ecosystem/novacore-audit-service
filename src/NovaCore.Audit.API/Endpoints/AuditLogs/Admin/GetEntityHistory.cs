@@ -1,13 +1,13 @@
 using NovaCore.Audit.Application.Features.AuditLogs.DTOs;
 using NovaCore.Audit.Application.Features.AuditLogs.Queries.GetEntityHistory;
 
-namespace NovaCore.Audit.API.Endpoints.AuditLogs;
+namespace NovaCore.Audit.API.Endpoints.AuditLogs.Admin;
 
 public sealed class GetEntityHistoryEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/audit-logs/history", async (
+        app.MapGet("/admin/audit-logs/history", async (
             [FromQuery] string rootType,
             [FromQuery] string rootId,
             [FromQuery] int? page,
@@ -23,7 +23,7 @@ public sealed class GetEntityHistoryEndpoint : ICarterModule
             var response = await sender.Send(query, ct);
             return ApiResponse<PaginatedResult<AuditLogDto>>.Ok(response);
         })
-        .WithTags("AuditLogs")
+        .WithTags("AuditLogs (Admin)")
         .RequirePermissions(AuditPermissions.AuditLog.View)
         .WithSummary("Audit_GetEntityHistory")
         .WithDisplayName("Get Entity History API")

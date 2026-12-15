@@ -1,23 +1,23 @@
-using NovaCore.Audit.Application.Features.Cleanups.Commands.UpdateCleanupJob;
+using NovaCore.Audit.Application.Features.Cleanups.Commands.CreateCleanupJob;
 using NovaCore.Audit.Application.Features.Cleanups.DTOs;
 
-namespace NovaCore.Audit.API.Endpoints.Cleanups;
+namespace NovaCore.Audit.API.Endpoints.Cleanups.Admin;
 
-public sealed record UpdateCleanupJobRequest(
+public sealed record CreateCleanupJobRequest(
     string Name,
     int RetentionDays,
     string? Service,
     Guid? TenantId,
     string? RootEntityType,
-    string? Schedule);
+    string? Schedule,
+    bool Enabled);
 
-public sealed class UpdateCleanupJobEndpoint : ICarterModule
+public sealed class CreateCleanupJobEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/cleanup-jobs/{id:guid}", async (
-            [FromRoute] Guid id,
-            [FromBody] UpdateCleanupJobRequest request,
+        app.MapPost("/admin/cleanup-jobs", async (
+            [FromBody] CreateCleanupJobRequest request,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {
@@ -30,14 +30,14 @@ public sealed class UpdateCleanupJobEndpoint : ICarterModule
                 RootEntityType = request.RootEntityType,
                 Schedule = request.Schedule,
             };
-            var command = new UpdateCleanupJobCommand(id, rule);
-            await sender.Send(command, ct);
+            var command = new CreateCleanupJobCommand(rule, request.Enabled);
+            var id = await sender.Send(command, ct);
             return ApiResponse<Guid>.Ok(id);
         })
-        .WithTags("Cleanups")
+        .WithTags("Cleanups (Admin)")
         .RequirePermissions(AuditPermissions.AuditLog.Manage)
-        .WithSummary("Audit_UpdateCleanupJob")
-        .WithDisplayName("Update Cleanup Job API")
+        .WithSummary("Audit_CreateCleanupJob")
+        .WithDisplayName("Create Cleanup Job API")
         .Produces<ApiResponse<Guid>>();
     }
 }

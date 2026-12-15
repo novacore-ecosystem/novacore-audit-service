@@ -1,13 +1,13 @@
 using NovaCore.Audit.Application.Features.AuditLogs.DTOs;
 using NovaCore.Audit.Application.Features.AuditLogs.Queries.GetAuditStorage;
 
-namespace NovaCore.Audit.API.Endpoints.AuditLogs;
+namespace NovaCore.Audit.API.Endpoints.AuditLogs.Admin;
 
 public sealed class GetAuditStorageEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapGet("/audit-logs/storage", async (
+        app.MapGet("/admin/audit-logs/storage", async (
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
         {
@@ -15,7 +15,7 @@ public sealed class GetAuditStorageEndpoint : ICarterModule
             var response = await sender.Send(query, ct);
             return ApiResponse<AuditStorageDto>.Ok(response);
         })
-        .WithTags("AuditLogs")
+        .WithTags("AuditLogs (Admin)")
         .RequirePermissions(AuditPermissions.AuditLog.View)
         .WithSummary("Audit_GetAuditStorage")
         .WithDisplayName("Get Audit Storage API")
