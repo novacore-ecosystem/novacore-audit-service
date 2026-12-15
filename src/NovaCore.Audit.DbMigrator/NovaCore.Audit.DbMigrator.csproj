@@ -20,7 +20,7 @@
 
 
   <ItemGroup>
-    <Content Include="PermissionHistory\*.json">
+    <Content Include="Seeders\**\*.seed.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

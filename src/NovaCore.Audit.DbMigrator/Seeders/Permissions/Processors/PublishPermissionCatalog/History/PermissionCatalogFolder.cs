@@ -1,3 +1,5 @@
+using NovaCore.Audit.DbMigrator.Seeders.Permissions.Processors.PublishPermissionCatalog.Models;
+
 namespace NovaCore.Audit.DbMigrator.Seeders.Permissions.Processors.PublishPermissionCatalog.History;
 
 /// <summary>

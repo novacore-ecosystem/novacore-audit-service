@@ -2,6 +2,7 @@ using Microsoft.Extensions.Logging;
 
 using NovaCore.BuildingBlock.Contract.Accounts.Events;
 using NovaCore.BuildingBlock.Messaging.Outbox.Publishing;
+using NovaCore.BuildingBlock.Migration;
 using NovaCore.BuildingBlock.Migration.Processors;
 using NovaCore.Audit.Application.Common.Permissions;
 using NovaCore.Audit.DbMigrator.Seeders.Permissions.Processors.PublishPermissionCatalog.History;
@@ -18,14 +19,13 @@ public sealed class PublishPermissionCatalogProcessor(
     IEventOutbox outbox,
     ILogger<PublishPermissionCatalogProcessor> logger) : ProcessorBase<ProcessorOptions>
 {
-    private const string _historyFolder = "PermissionHistory";
     private const string _serviceName = "audit-service";
 
     public override string Name => PermissionSeederKeys.PublishPermissionCatalog;
 
     protected override async Task ProcessAsync(CancellationToken ct)
     {
-        var files = PermissionHistoryLoader.Load(Path.Combine(AppContext.BaseDirectory, _historyFolder));
+        var files = PermissionHistoryLoader.Load(PermissionHistoryLoader.SeedsFolder);
         var catalog = PermissionCatalogFolder.Fold(files);
         PermissionCatalogVerifier.Verify(catalog, GetDeclaredKeys());
 

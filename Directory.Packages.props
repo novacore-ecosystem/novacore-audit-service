@@ -29,7 +29,7 @@
     <PackageVersion Include="NovaCore.BuildingBlock.Messaging.Kafka" Version="0.5.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Messaging.Mongo" Version="0.3.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Messaging.Outbox" Version="0.2.0" />
-    <PackageVersion Include="NovaCore.BuildingBlock.Migration" Version="0.2.0" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Migration" Version="0.3.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Mongo" Version="0.1.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Observability.Logging" Version="0.1.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Observability.Logging.Seq" Version="0.1.0" />
