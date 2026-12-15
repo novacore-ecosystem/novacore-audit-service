@@ -21,7 +21,7 @@ Every `{{name}}` value of `appsettings.json` must be supplied, otherwise startup
 
 | Key | Value |
 |---|---|
-| `Mongo__ConnectionString` | Audit log, cleanup jobs, inbox and outbox |
+| `ConnectionStrings__MongoDB` | Audit log, cleanup jobs, inbox and outbox |
 | `Kafka__BootstrapServers` | Brokers |
 | `Jwt__SecretKey`, `Jwt__Issuer`, `Jwt__Audience` | Access tokens (key of 32+ characters) |
 | `Logging__Seq__Url`, `Tracing__Endpoint` | Log and trace collectors |
