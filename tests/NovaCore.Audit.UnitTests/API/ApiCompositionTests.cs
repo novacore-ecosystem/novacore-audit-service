@@ -95,7 +95,7 @@ public sealed class ApiCompositionTests
     private static Dictionary<string, string?> Settings()
         => new()
         {
-            ["Mongo:ConnectionString"] = "mongodb://localhost:27017",
+            ["ConnectionStrings:MongoDB"] = "mongodb://localhost:27017",
             ["Kafka:BootstrapServers"] = "localhost:9092",
             ["Messaging:Sources:0"] = "account-service",
             ["Jwt:SecretKey"] = "local-development-only-signing-key-change-me",

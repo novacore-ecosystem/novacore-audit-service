@@ -27,8 +27,8 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        var connectionString = configuration["Mongo:ConnectionString"]
-            ?? throw new InvalidOperationException("Mongo:ConnectionString is not configured.");
+        var connectionString = configuration.GetConnectionString("MongoDB")
+            ?? throw new InvalidOperationException("ConnectionStrings:MongoDB is not configured.");
         var database = configuration["Mongo:Database"] ?? _defaultDatabase;
 
         services.AddPersistenceMongoContext<AuditMongoContext>(connectionString, database);

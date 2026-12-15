@@ -14,7 +14,7 @@ public sealed class ConfigurationEngineTests
     {
         var settings = new Dictionary<string, string?>
         {
-            ["Mongo:ConnectionString"] = "mongodb://localhost:27017",
+            ["ConnectionStrings:MongoDB"] = "mongodb://localhost:27017",
             ["Kafka:BootstrapServers"] = "localhost:9092",
         };
         var configuration = new ConfigurationBuilder()
