@@ -37,9 +37,9 @@
     <PackageVersion Include="NovaCore.BuildingBlock.Persistence.Mongo" Version="0.4.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.SharedKernel" Version="0.4.0" />
     <PackageVersion Include="NovaCore.BuildingBlock.Vault" Version="0.2.0" />
-    <PackageVersion Include="NovaCore.BuildingBlock.Web" Version="0.3.0" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Web" Version="0.3.1" />
     <PackageVersion Include="NovaCore.BuildingBlock.Web.DeadLetters" Version="0.1.0" />
-    <PackageVersion Include="NovaCore.BuildingBlock.Web.Swagger" Version="0.1.0" />
+    <PackageVersion Include="NovaCore.BuildingBlock.Web.Swagger" Version="0.2.0" />
   </ItemGroup>
 
 </Project>
