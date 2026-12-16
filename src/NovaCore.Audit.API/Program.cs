@@ -67,7 +67,7 @@ builder.Services
 
 var app = builder.Build();
 
-// Indexes and permissions belong to the DbMigrator, which runs before this service starts
+// Indexes and permissions are prepared separately, before this service starts
 app.UseApplication();
 
 app.Run();
