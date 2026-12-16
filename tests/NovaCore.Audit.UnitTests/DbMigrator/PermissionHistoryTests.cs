@@ -19,6 +19,8 @@ public sealed class PermissionHistoryTests
         var files = PermissionHistoryLoader.Load(directory);
         var catalog = PermissionCatalogFolder.Fold(files);
 
-        Should.NotThrow(() => PermissionCatalogVerifier.Verify(catalog, declared));
+        Should.NotThrow(() => PermissionCatalogVerifier.Verify(
+            catalog,
+            declared));
     }
 }

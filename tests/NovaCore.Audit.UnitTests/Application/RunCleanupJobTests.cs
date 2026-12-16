@@ -22,20 +22,30 @@ public sealed class RunCleanupJobTests
 
         await HandleAsync(job.Id, new CleanupSettings());
 
-        await _writeService.Received().RequestRunAsync(job.Id, userId.ToString(), Arg.Any<CancellationToken>());
+        await _writeService
+            .Received()
+            .RequestRunAsync(
+                job.Id,
+                userId.ToString(),
+                Arg.Any<CancellationToken>());
     }
 
     [Fact]
     public async Task Handle_RefusesWhileCleanupIsOff()
     {
         var job = CleanupFixture.GivenJob(_readService);
-        var settings = new CleanupSettings { Enabled = false };
+        var settings = new CleanupSettings
+        {
+            Enabled = false,
+        };
 
-        await Should.ThrowAsync<ConflictException>(() => HandleAsync(job.Id, settings));
+        await Should.ThrowAsync<ConflictException>(() => HandleAsync(
+            job.Id,
+            settings));
     }
 
     /// <summary>
-    /// Runs the command.
+    /// Runs the command
     /// </summary>
     /// <param name="id">Job id</param>
     /// <param name="settings">Cleanup settings</param>

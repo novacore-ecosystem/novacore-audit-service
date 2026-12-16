@@ -19,16 +19,38 @@ public sealed class AuditEventConsumerTests
     {
         var consumer = Consumer("account-service", "tenancy-service");
 
-        consumer.Topics.ShouldBe(["account-service.auditintegrationevent", "tenancy-service.auditintegrationevent"]);
+        consumer.Topics.ShouldBe([
+            "account-service.auditintegrationevent",
+            "tenancy-service.auditintegrationevent",
+        ]);
     }
 
     [Fact]
     public async Task HandleAsync_RecordsTheEventWithItsHeaders()
     {
         RecordAuditLogCommand? sent = null;
-        await _sender.Send(Arg.Do<RecordAuditLogCommand>(x => sent = x), Arg.Any<CancellationToken>());
-        var node = new AuditNode(Guid.NewGuid(), null, 0, "User", "1", AuditAction.Deleted, [new AuditFieldChange("Name", "a", null)], []);
-        var message = JsonSerializer.Serialize(new AuditIntegrationEvent("User", "1", node, new AuditMetadata { Service = "Accounts" }, "c"));
+        await _sender.Send(
+            Arg.Do<RecordAuditLogCommand>(x => sent = x),
+            Arg.Any<CancellationToken>());
+        var node = new AuditNode(
+            Guid.NewGuid(),
+            null,
+            0,
+            "User",
+            "1",
+            AuditAction.Deleted,
+            [new AuditFieldChange("Name", "a", null)],
+            []);
+        var message = JsonSerializer.Serialize(
+            new AuditIntegrationEvent(
+                "User",
+                "1",
+                node,
+                new AuditMetadata
+                {
+                    Service = "Accounts",
+                },
+                "c"));
         var messageId = Guid.NewGuid();
         var tenantId = Guid.NewGuid();
         var headers = new Dictionary<string, string>
@@ -55,14 +77,20 @@ public sealed class AuditEventConsumerTests
     {
         var headers = new Dictionary<string, string>();
 
-        await Should.ThrowAsync<JsonException>(() => Consumer("account-service").HandleAsync("not json", headers));
+        await Should.ThrowAsync<JsonException>(() => Consumer("account-service")
+            .HandleAsync("not json", headers));
     }
 
     /// <summary>
-    /// Builds a consumer of the given sources.
+    /// Builds a consumer of the given sources
     /// </summary>
     /// <param name="sources">Topic prefixes</param>
     /// <returns>The consumer</returns>
     private AuditEventConsumer Consumer(params string[] sources)
-        => new(_sender, Options.Create(new MessagingSourceSettings { Sources = sources }));
+        => new(
+            _sender,
+            Options.Create(new MessagingSourceSettings
+            {
+                Sources = sources,
+            }));
 }

@@ -18,9 +18,12 @@ public sealed class CleanupRegistrationTests
     {
         var sender = Substitute.For<ISender>();
 
-        await new CleanupRecurringJob(sender).ExecuteAsync(CancellationToken.None);
+        await new CleanupRecurringJob(sender).ExecuteAsync(
+            CancellationToken.None);
 
-        await sender.Received().Send(new RunDueCleanupsCommand(), CancellationToken.None);
+        await sender
+            .Received()
+            .Send(new RunDueCleanupsCommand(), CancellationToken.None);
     }
 
     [Theory]
@@ -32,7 +35,9 @@ public sealed class CleanupRegistrationTests
     {
         var services = Register(("Cleanup:Enabled", enabled));
 
-        services.Any(x => x.ServiceType == typeof(CleanupRecurringJob)).ShouldBe(registered);
+        services
+            .Any(x => x.ServiceType == typeof(CleanupRecurringJob))
+            .ShouldBe(registered);
     }
 
     [Theory]
@@ -47,14 +52,18 @@ public sealed class CleanupRegistrationTests
     }
 
     /// <summary>
-    /// Registers cleanup with one setting.
+    /// Registers cleanup with one setting
     /// </summary>
     /// <param name="setting">Key and value</param>
     /// <returns>The services</returns>
-    private static IServiceCollection Register((string Key, string Value) setting)
+    private static IServiceCollection Register(
+        (string Key, string Value) setting)
     {
         var configuration = new ConfigurationBuilder()
-            .AddInMemoryCollection(new Dictionary<string, string?> { [setting.Key] = setting.Value })
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                [setting.Key] = setting.Value,
+            })
             .Build();
         var database = new MongoClient("mongodb://localhost:27017").GetDatabase("audit_tests");
 

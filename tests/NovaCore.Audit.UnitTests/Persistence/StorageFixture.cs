@@ -8,7 +8,7 @@ namespace NovaCore.Audit.UnitTests.Persistence;
 public static class StorageFixture
 {
     /// <summary>
-    /// Builds a context that renders queries without connecting.
+    /// Builds a context that renders queries without connecting
     /// </summary>
     /// <returns>The context</returns>
     public static AuditMongoContext Context()

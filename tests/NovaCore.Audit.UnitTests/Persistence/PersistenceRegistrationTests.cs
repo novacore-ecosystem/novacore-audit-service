@@ -12,7 +12,10 @@ public sealed class PersistenceRegistrationTests
     [Fact]
     public async Task EveryStoreResolves()
     {
-        var settings = new Dictionary<string, string?> { ["ConnectionStrings:MongoDB"] = "mongodb://localhost:27017" };
+        var settings = new Dictionary<string, string?>
+        {
+            ["ConnectionStrings:MongoDB"] = "mongodb://localhost:27017",
+        };
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection(settings)
             .Build();

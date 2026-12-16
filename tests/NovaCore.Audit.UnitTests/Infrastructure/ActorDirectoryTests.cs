@@ -19,9 +19,19 @@ public sealed class ActorDirectoryTests
     {
         var userId = Guid.NewGuid().ToString();
         var response = new GetUsersResponse();
-        response.Items.Add(new UserProfileItem { Found = true, UserId = userId, DisplayName = "Ann" });
+        response.Items.Add(new UserProfileItem
+        {
+            Found = true,
+            UserId = userId,
+            DisplayName = "Ann",
+        });
         GetUsersRequest? sent = null;
-        _client.GetUsersAsync(Arg.Do<GetUsersRequest>(x => sent = x), Arg.Any<Metadata>(), Arg.Any<DateTime?>(), Arg.Any<CancellationToken>())
+        _client
+            .GetUsersAsync(
+                Arg.Do<GetUsersRequest>(x => sent = x),
+                Arg.Any<Metadata>(),
+                Arg.Any<DateTime?>(),
+                Arg.Any<CancellationToken>())
             .Returns(Call(Task.FromResult(response)));
 
         var names = await Directory().GetNamesAsync([userId, "system"]);
@@ -33,11 +43,18 @@ public sealed class ActorDirectoryTests
     [Fact]
     public async Task GetNames_GivesNoNamesWhenTheServiceFails()
     {
-        var failed = Task.FromException<GetUsersResponse>(new RpcException(new Status(StatusCode.Unavailable, "down")));
-        _client.GetUsersAsync(Arg.Any<GetUsersRequest>(), Arg.Any<Metadata>(), Arg.Any<DateTime?>(), Arg.Any<CancellationToken>())
+        var failed = Task.FromException<GetUsersResponse>(
+            new RpcException(new Status(StatusCode.Unavailable, "down")));
+        _client
+            .GetUsersAsync(
+                Arg.Any<GetUsersRequest>(),
+                Arg.Any<Metadata>(),
+                Arg.Any<DateTime?>(),
+                Arg.Any<CancellationToken>())
             .Returns(Call(failed));
 
-        var names = await Directory().GetNamesAsync([Guid.NewGuid().ToString()]);
+        var names = await Directory()
+            .GetNamesAsync([Guid.NewGuid().ToString()]);
 
         names.ShouldBeEmpty();
     }
@@ -64,21 +81,25 @@ public sealed class ActorDirectoryTests
     }
 
     /// <summary>
-    /// Builds the directory around the substituted client.
+    /// Builds the directory around the substituted client
     /// </summary>
     /// <returns>The directory</returns>
     private UserServiceActorDirectory Directory()
         => new(
             _client,
-            Options.Create(new ActorSettings { ServiceKey = "key" }),
+            Options.Create(new ActorSettings
+            {
+                ServiceKey = "key",
+            }),
             Substitute.For<IAppLogger<UserServiceActorDirectory>>());
 
     /// <summary>
-    /// Wraps a response as a gRPC call.
+    /// Wraps a response as a gRPC call
     /// </summary>
     /// <param name="response">Response task</param>
     /// <returns>The call</returns>
-    private static AsyncUnaryCall<GetUsersResponse> Call(Task<GetUsersResponse> response)
+    private static AsyncUnaryCall<GetUsersResponse> Call(
+        Task<GetUsersResponse> response)
         => new(
             response,
             Task.FromResult(new Metadata()),

@@ -46,7 +46,9 @@ public sealed class AuditLogQueryTests
     [Fact]
     public void List_LeavesTheChangeTreeInTheDatabase()
     {
-        var query = new AuditLogReadService(_context).ListQuery(FilterDefinition<AuditLog>.Empty).ToString()!;
+        var query = new AuditLogReadService(_context).ListQuery(
+            FilterDefinition<AuditLog>.Empty)
+            .ToString()!;
 
         query.ShouldContain("metadata.business_action");
         query.ShouldNotContain("\"root\" :");
@@ -59,20 +61,34 @@ public sealed class AuditLogQueryTests
         var service = new AuditLogReadService(_context);
         var all = FilterDefinition<AuditLog>.Empty;
 
-        service.ByActionQuery(all).ToString()!.ShouldContain("$root_action");
-        service.ByServiceQuery(all).ToString()!.ShouldContain("$service");
-        service.ByRecordTypeQuery(all).ToString()!.ShouldContain("$limit");
-        service.ByDayQuery(all).ToString()!.ShouldContain("$occurred_at");
+        service
+            .ByActionQuery(all)
+            .ToString()!
+            .ShouldContain("$root_action");
+        service
+            .ByServiceQuery(all)
+            .ToString()!
+            .ShouldContain("$service");
+        service
+            .ByRecordTypeQuery(all)
+            .ToString()!
+            .ShouldContain("$limit");
+        service
+            .ByDayQuery(all)
+            .ToString()!
+            .ShouldContain("$occurred_at");
     }
 
     /// <summary>
-    /// Renders a filter as the database receives it.
+    /// Renders a filter as the database receives it
     /// </summary>
     /// <param name="filter">Filter</param>
     /// <returns>The query text</returns>
     private string Render(FilterDefinition<AuditLog> filter)
     {
-        var args = new RenderArgs<AuditLog>(_context.AuditLogs.DocumentSerializer, _context.AuditLogs.Settings.SerializerRegistry);
+        var args = new RenderArgs<AuditLog>(
+            _context.AuditLogs.DocumentSerializer,
+            _context.AuditLogs.Settings.SerializerRegistry);
 
         return filter.Render(args).ToJson();
     }

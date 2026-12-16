@@ -13,12 +13,29 @@ public sealed class ListCleanupRunsTests
     {
         var jobId = Guid.NewGuid();
         var readService = Substitute.For<ICleanupRunReadService>();
-        var run = new AuditCleanupRun { JobId = jobId, JobName = "old", DeletedCount = 3 };
-        readService.SearchAsync(jobId, 1, 20, Arg.Any<CancellationToken>())
-            .Returns(PaginatedResult<AuditCleanupRun>.Create([run], 1, 20, 1));
-        var handler = new ListCleanupRunsHandler(readService, Substitute.For<ITenantContext>());
+        var run = new AuditCleanupRun
+        {
+            JobId = jobId,
+            JobName = "old",
+            DeletedCount = 3,
+        };
+        readService
+            .SearchAsync(
+                jobId,
+                1,
+                20,
+                Arg.Any<CancellationToken>())
+            .Returns(PaginatedResult<AuditCleanupRun>.Create(
+                [run],
+                1,
+                20,
+                1));
+        var handler = new ListCleanupRunsHandler(
+            readService,
+            Substitute.For<ITenantContext>());
 
-        var result = await handler.Handle(new ListCleanupRunsQuery(jobId, 1, 20));
+        var result = await handler.Handle(
+            new ListCleanupRunsQuery(jobId, 1, 20));
 
         result.Items.Single().DeletedCount.ShouldBe(3);
     }

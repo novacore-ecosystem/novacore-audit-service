@@ -16,25 +16,45 @@ public sealed class UpdateCleanupJobTests
     public async Task Handle_SavesTheNewRuleAndReschedules()
     {
         var job = CleanupFixture.GivenJob(_readService);
-        var rule = new CleanupJobRule { Name = "new", RetentionDays = 180, Schedule = "0 3 * * *" };
+        var rule = new CleanupJobRule
+        {
+            Name = "new",
+            RetentionDays = 180,
+            Schedule = "0 3 * * *",
+        };
 
         await HandleAsync(new UpdateCleanupJobCommand(job.Id, rule));
 
         job.RetentionDays.ShouldBe(180);
-        job.NextRunAt.ShouldBe(new DateTime(2026, 2, 1, 3, 0, 0, DateTimeKind.Utc));
-        await _writeService.Received().UpdateRuleAsync(job, Arg.Any<CancellationToken>());
+        job.NextRunAt.ShouldBe(
+            new DateTime(
+                2026,
+                2,
+                1,
+                3,
+                0,
+                0,
+                DateTimeKind.Utc));
+        await _writeService
+            .Received()
+            .UpdateRuleAsync(job, Arg.Any<CancellationToken>());
     }
 
     [Fact]
     public async Task Handle_RefusesAnUnknownJob()
     {
-        var rule = new CleanupJobRule { Name = "new", RetentionDays = 180 };
+        var rule = new CleanupJobRule
+        {
+            Name = "new",
+            RetentionDays = 180,
+        };
 
-        await Should.ThrowAsync<NotFoundException>(() => HandleAsync(new UpdateCleanupJobCommand(Guid.NewGuid(), rule)));
+        await Should.ThrowAsync<NotFoundException>(() => HandleAsync(
+            new UpdateCleanupJobCommand(Guid.NewGuid(), rule)));
     }
 
     /// <summary>
-    /// Runs the command.
+    /// Runs the command
     /// </summary>
     /// <param name="command">Command</param>
     private Task HandleAsync(UpdateCleanupJobCommand command)

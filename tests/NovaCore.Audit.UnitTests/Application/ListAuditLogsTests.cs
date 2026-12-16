@@ -20,7 +20,10 @@ public sealed class ListAuditLogsTests
         _tenantContext.TenantId.Returns(tenantId);
         GivenPage([]);
 
-        await HandleAsync(new AuditLogFilter { TenantId = Guid.NewGuid() });
+        await HandleAsync(new AuditLogFilter
+        {
+            TenantId = Guid.NewGuid(),
+        });
 
         await _readService.Received().SearchAsync(
             Arg.Is<AuditLogFilter>(x => x!.TenantId == tenantId),
@@ -35,7 +38,10 @@ public sealed class ListAuditLogsTests
         var tenantId = Guid.NewGuid();
         GivenPage([]);
 
-        await HandleAsync(new AuditLogFilter { TenantId = tenantId });
+        await HandleAsync(new AuditLogFilter
+        {
+            TenantId = tenantId,
+        });
 
         await _readService.Received().SearchAsync(
             Arg.Is<AuditLogFilter>(x => x!.TenantId == tenantId),
@@ -48,8 +54,14 @@ public sealed class ListAuditLogsTests
     public async Task Handle_AddsActorNames()
     {
         GivenPage([Item("a"), Item("b"), Item(null)]);
-        _actorDirectory.GetNamesAsync(Arg.Any<IReadOnlyCollection<string>>(), Arg.Any<CancellationToken>())
-            .Returns(new Dictionary<string, string> { ["a"] = "Ann" });
+        _actorDirectory
+            .GetNamesAsync(
+                Arg.Any<IReadOnlyCollection<string>>(),
+                Arg.Any<CancellationToken>())
+            .Returns(new Dictionary<string, string>
+            {
+                ["a"] = "Ann",
+            });
 
         var result = await HandleAsync(new AuditLogFilter());
 
@@ -57,34 +69,59 @@ public sealed class ListAuditLogsTests
     }
 
     /// <summary>
-    /// Sets the page the store returns.
+    /// Sets the page the store returns
     /// </summary>
     /// <param name="items">Entries</param>
     private void GivenPage(AuditLogListItemDto[] items)
     {
-        _actorDirectory.GetNamesAsync(Arg.Any<IReadOnlyCollection<string>>(), Arg.Any<CancellationToken>())
+        _actorDirectory
+            .GetNamesAsync(
+                Arg.Any<IReadOnlyCollection<string>>(),
+                Arg.Any<CancellationToken>())
             .Returns(new Dictionary<string, string>());
-        _readService.SearchAsync(Arg.Any<AuditLogFilter>(), Arg.Any<int>(), Arg.Any<int>(), Arg.Any<CancellationToken>())
-            .Returns(PaginatedResult<AuditLogListItemDto>.Create(items, 1, 20, items.Length));
+        _readService
+            .SearchAsync(
+                Arg.Any<AuditLogFilter>(),
+                Arg.Any<int>(),
+                Arg.Any<int>(),
+                Arg.Any<CancellationToken>())
+            .Returns(
+                PaginatedResult<AuditLogListItemDto>.Create(
+                    items,
+                    1,
+                    20,
+                    items.Length));
     }
 
     /// <summary>
-    /// Runs the query.
+    /// Runs the query
     /// </summary>
     /// <param name="filter">Filter</param>
     /// <returns>The page</returns>
-    private Task<PaginatedResult<AuditLogListItemDto>> HandleAsync(AuditLogFilter filter)
+    private Task<PaginatedResult<AuditLogListItemDto>> HandleAsync(
+        AuditLogFilter filter)
     {
-        var handler = new ListAuditLogsHandler(_readService, _actorDirectory, _tenantContext);
+        var handler = new ListAuditLogsHandler(
+            _readService,
+            _actorDirectory,
+            _tenantContext);
 
-        return handler.Handle(new ListAuditLogsQuery(filter, 1, 20));
+        return handler.Handle(new ListAuditLogsQuery(
+            filter,
+            1,
+            20));
     }
 
     /// <summary>
-    /// Builds a list entry.
+    /// Builds a list entry
     /// </summary>
     /// <param name="actor">Actor id</param>
     /// <returns>The entry</returns>
     private static AuditLogListItemDto Item(string? actor)
-        => new() { RootEntityType = "User", RootEntityId = "1", Actor = actor };
+        => new()
+        {
+            RootEntityType = "User",
+            RootEntityId = "1",
+            Actor = actor,
+        };
 }

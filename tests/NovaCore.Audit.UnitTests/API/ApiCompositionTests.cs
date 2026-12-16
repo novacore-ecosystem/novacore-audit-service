@@ -39,7 +39,10 @@ public sealed class ApiCompositionTests
                 || x.ServiceType.GetGenericTypeDefinition() == typeof(IRequestHandler<>))
             .Where(x => x.ServiceType.Namespace == "MediatR")
             .Select(x => x.ServiceType)
-            .Where(x => x.GetGenericArguments()[0].Namespace!.StartsWith("NovaCore.Audit"))
+            .Where(x => x
+                .GetGenericArguments()[0]
+                .Namespace!
+                .StartsWith("NovaCore.Audit"))
             .ToArray();
         handlers.Length.ShouldBeGreaterThan(15);
         foreach (var handler in handlers)
@@ -53,7 +56,9 @@ public sealed class ApiCompositionTests
             .ToArray();
         endpoints.Length.ShouldBe(21);
         foreach (var endpoint in endpoints)
-            endpoint.Metadata.GetMetadata<AuthorizationPolicy>().ShouldNotBeNull(endpoint.DisplayName);
+            endpoint.Metadata
+                .GetMetadata<AuthorizationPolicy>()
+                .ShouldNotBeNull(endpoint.DisplayName);
     }
 
     [Theory]
@@ -63,7 +68,9 @@ public sealed class ApiCompositionTests
     {
         var context = TenantContext(claim);
 
-        context.TenantId.ShouldBe(claim is null ? null : Guid.Parse(claim));
+        context.TenantId.ShouldBe(claim is null
+            ? null
+            : Guid.Parse(claim));
     }
 
     [Fact]
@@ -75,7 +82,7 @@ public sealed class ApiCompositionTests
     }
 
     /// <summary>
-    /// Builds a tenant context over a request with the claim.
+    /// Builds a tenant context over a request with the claim
     /// </summary>
     /// <param name="claim">Tenant claim</param>
     /// <returns>The context</returns>
@@ -83,13 +90,19 @@ public sealed class ApiCompositionTests
     {
         var http = new DefaultHttpContext();
         if (claim is not null)
-            http.User = new(new System.Security.Claims.ClaimsIdentity([new(AppClaimTypes.TenantId, claim)]));
+            http.User = new(
+                new System.Security.Claims.ClaimsIdentity([new(
+                    AppClaimTypes.TenantId,
+                    claim)]));
 
-        return new ClaimsTenantContext(new HttpContextAccessor { HttpContext = http });
+        return new ClaimsTenantContext(new HttpContextAccessor
+        {
+            HttpContext = http,
+        });
     }
 
     /// <summary>
-    /// Builds the settings the host needs to compose.
+    /// Builds the settings the host needs to compose
     /// </summary>
     /// <returns>The settings</returns>
     private static Dictionary<string, string?> Settings()

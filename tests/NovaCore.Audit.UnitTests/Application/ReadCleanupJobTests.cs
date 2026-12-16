@@ -15,10 +15,17 @@ public sealed class ReadCleanupJobTests
     [Fact]
     public async Task List_ShowsARequestedRun()
     {
-        _readService.ListAsync(Arg.Any<CancellationToken>())
-            .Returns([new AuditCleanupJob { Name = "old", RunRequestedBy = "a" }]);
+        _readService
+            .ListAsync(Arg.Any<CancellationToken>())
+            .Returns([new AuditCleanupJob
+            {
+                Name = "old",
+                RunRequestedBy = "a",
+            }]);
 
-        var jobs = await new ListCleanupJobsHandler(_readService, _tenantContext).Handle(new ListCleanupJobsQuery());
+        var jobs = await new ListCleanupJobsHandler(
+            _readService,
+            _tenantContext).Handle(new ListCleanupJobsQuery());
 
         jobs.Single().RunRequested.ShouldBeTrue();
     }
@@ -30,6 +37,7 @@ public sealed class ReadCleanupJobTests
         _tenantContext.TenantId.Returns(Guid.NewGuid());
         var handler = new GetCleanupJobHandler(_readService, _tenantContext);
 
-        await Should.ThrowAsync<ForbiddenException>(() => handler.Handle(new GetCleanupJobQuery(job.Id)));
+        await Should.ThrowAsync<ForbiddenException>(() => handler.Handle(
+            new GetCleanupJobQuery(job.Id)));
     }
 }
