@@ -3,7 +3,8 @@ using NovaCore.Audit.Domain.Cleanups.Enums;
 
 namespace NovaCore.Audit.Persistence.Contexts.Cleanups.Write;
 
-public sealed class CleanupRunWriteService(AuditMongoContext context) : ICleanupRunWriteService
+public sealed class CleanupRunWriteService(
+    AuditMongoContext context) : ICleanupRunWriteService
 {
     public async Task AddAsync(
         AuditCleanupRun run,
@@ -17,7 +18,10 @@ public sealed class CleanupRunWriteService(AuditMongoContext context) : ICleanup
         CancellationToken ct = default)
     {
         run.Touch();
-        await context.CleanupRuns.ReplaceOneAsync(x => x.Id == run.Id, run, cancellationToken: ct);
+        await context.CleanupRuns.ReplaceOneAsync(
+            x => x.Id == run.Id,
+            run,
+            cancellationToken: ct);
     }
 
     public async Task FailInterruptedAsync(
@@ -30,6 +34,9 @@ public sealed class CleanupRunWriteService(AuditMongoContext context) : ICleanup
             .Set(x => x.FinishedAt, now)
             .Touch(now);
 
-        await context.CleanupRuns.UpdateManyAsync(x => x.Status == CleanupRunStatus.Running, update, cancellationToken: ct);
+        await context.CleanupRuns.UpdateManyAsync(
+            x => x.Status == CleanupRunStatus.Running,
+            update,
+            cancellationToken: ct);
     }
 }

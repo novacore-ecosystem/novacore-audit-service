@@ -3,7 +3,7 @@ namespace NovaCore.Audit.Persistence.Contexts;
 public static class PagingExtensions
 {
     /// <summary>
-    /// Takes one page of a query.
+    /// Takes one page of a query
     /// </summary>
     /// <param name="query">Query</param>
     /// <param name="page">Page number from 1</param>
@@ -18,7 +18,7 @@ public static class PagingExtensions
             .Limit(pageSize);
 
     /// <summary>
-    /// Counts matching documents as far as a page result can hold.
+    /// Counts matching documents as far as a page result can hold
     /// </summary>
     /// <param name="collection">Collection</param>
     /// <param name="filter">Query</param>
@@ -28,7 +28,9 @@ public static class PagingExtensions
         FilterDefinition<TDocument> filter,
         CancellationToken ct)
     {
-        var count = await collection.CountDocumentsAsync(filter, cancellationToken: ct);
+        var count = await collection.CountDocumentsAsync(
+            filter,
+            cancellationToken: ct);
 
         return (int)Math.Min(count, int.MaxValue);
     }

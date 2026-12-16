@@ -18,7 +18,7 @@ public static class DependencyInjection
     private const string _defaultDatabase = "nova_core";
 
     /// <summary>
-    /// Registers the Mongo storage of the service.
+    /// Registers the Mongo storage of the service
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -31,7 +31,9 @@ public static class DependencyInjection
             ?? throw new InvalidOperationException("ConnectionStrings:MongoDB is not configured.");
         var database = configuration["Mongo:Database"] ?? _defaultDatabase;
 
-        services.AddPersistenceMongoContext<AuditMongoContext>(connectionString, database);
+        services.AddPersistenceMongoContext<AuditMongoContext>(
+            connectionString,
+            database);
         services.TryAddSingleton(TimeProvider.System);
 
         services.AddScoped<IAuditLogReadService, AuditLogReadService>();

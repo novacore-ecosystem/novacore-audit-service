@@ -3,7 +3,8 @@ using NovaCore.Audit.Application.Features.Cleanups.Common;
 
 namespace NovaCore.Audit.Persistence.Contexts.AuditLogs.Write;
 
-public sealed class AuditLogPurgeService(AuditMongoContext context) : IAuditLogPurgeService
+public sealed class AuditLogPurgeService(
+    AuditMongoContext context) : IAuditLogPurgeService
 {
     public async Task<long> CountAsync(
         AuditPurgeCriteria criteria,
@@ -11,7 +12,9 @@ public sealed class AuditLogPurgeService(AuditMongoContext context) : IAuditLogP
     {
         var query = AuditPurgeFilters.From(criteria);
 
-        return await context.AuditLogs.CountDocumentsAsync(query, cancellationToken: ct);
+        return await context.AuditLogs.CountDocumentsAsync(
+            query,
+            cancellationToken: ct);
     }
 
     public async Task<DateTime?> FindOldestAsync(

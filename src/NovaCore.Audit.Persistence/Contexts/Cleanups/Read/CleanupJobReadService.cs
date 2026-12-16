@@ -2,9 +2,11 @@ using NovaCore.Audit.Application.Abstractions.Persistence.Cleanups;
 
 namespace NovaCore.Audit.Persistence.Contexts.Cleanups.Read;
 
-public sealed class CleanupJobReadService(AuditMongoContext context) : ICleanupJobReadService
+public sealed class CleanupJobReadService(
+    AuditMongoContext context) : ICleanupJobReadService
 {
-    public async Task<IReadOnlyList<AuditCleanupJob>> ListAsync(CancellationToken ct = default)
+    public async Task<IReadOnlyList<AuditCleanupJob>> ListAsync(
+        CancellationToken ct = default)
     {
         return await context.CleanupJobs
             .Find(FilterDefinition<AuditCleanupJob>.Empty)
