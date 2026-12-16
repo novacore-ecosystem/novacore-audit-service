@@ -15,7 +15,10 @@ public sealed class GetAuditLogHandler(
         GetAuditLogQuery request,
         CancellationToken ct = default)
     {
-        var entry = await readService.FindAsync(request.Id, tenantContext.TenantId, ct)
+        var entry = await readService.FindAsync(
+            request.Id,
+            tenantContext.TenantId,
+            ct)
             ?? throw new NotFoundException(nameof(AuditLog), request.Id);
 
         var actorIds = ActorNames.DistinctOf([entry.Actor]);

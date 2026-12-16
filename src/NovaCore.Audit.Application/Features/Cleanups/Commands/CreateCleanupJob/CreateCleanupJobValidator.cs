@@ -6,6 +6,7 @@ public sealed class CreateCleanupJobValidator : AbstractValidator<CreateCleanupJ
 {
     public CreateCleanupJobValidator(CleanupSettings settings)
     {
-        RuleFor(x => x.Rule).SetValidator(new CleanupJobRuleValidator(settings));
+        RuleFor(x => x.Rule)
+            .SetValidator(new CleanupJobRuleValidator(settings));
     }
 }

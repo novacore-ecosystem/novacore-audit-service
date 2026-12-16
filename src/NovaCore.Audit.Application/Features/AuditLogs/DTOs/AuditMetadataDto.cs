@@ -9,7 +9,7 @@ public sealed record AuditMetadataDto(
     string? TraceId)
 {
     /// <summary>
-    /// Copies stored request details.
+    /// Copies stored request details
     /// </summary>
     /// <param name="metadata">Stored details</param>
     /// <returns>The DTO, or null when there are none</returns>

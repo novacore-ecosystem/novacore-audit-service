@@ -5,7 +5,7 @@ namespace NovaCore.Audit.Application.Abstractions.Persistence.AuditLogs;
 public interface IAuditLogReadService
 {
     /// <summary>
-    /// Lists entries without their change trees, newest first.
+    /// Lists entries without their change trees, newest first
     /// </summary>
     /// <param name="filter">Filter</param>
     /// <param name="page">Page number from 1</param>
@@ -18,7 +18,7 @@ public interface IAuditLogReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Finds one entry with its change tree.
+    /// Finds one entry with its change tree
     /// </summary>
     /// <param name="id">Entry id</param>
     /// <param name="tenantId">Tenant the entry must belong to; empty for any</param>
@@ -29,7 +29,7 @@ public interface IAuditLogReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lists entries with their change trees, newest first.
+    /// Lists entries with their change trees, newest first
     /// </summary>
     /// <param name="filter">Filter</param>
     /// <param name="page">Page number from 1</param>
@@ -42,7 +42,7 @@ public interface IAuditLogReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Lists the values entries can be filtered by.
+    /// Lists the values entries can be filtered by
     /// </summary>
     /// <param name="tenantId">Tenant to look at; empty for all</param>
     /// <returns>The values</returns>
@@ -51,7 +51,7 @@ public interface IAuditLogReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Counts the entries matching a filter by action, service, record type and day.
+    /// Counts the entries matching a filter by action, service, record type and day
     /// </summary>
     /// <param name="filter">Filter</param>
     /// <returns>The counts</returns>
@@ -60,7 +60,7 @@ public interface IAuditLogReadService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Measures how much room the whole log takes.
+    /// Measures how much room the whole log takes
     /// </summary>
     /// <returns>Size and age of the log</returns>
     Task<AuditStorageDto> GetStorageAsync(CancellationToken ct = default);

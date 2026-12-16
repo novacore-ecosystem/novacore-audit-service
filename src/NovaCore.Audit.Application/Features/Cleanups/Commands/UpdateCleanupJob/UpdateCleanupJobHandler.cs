@@ -33,7 +33,10 @@ public sealed class UpdateCleanupJobHandler(
         job.TenantId = rule.TenantId;
         job.RootEntityType = CleanupText.Optional(rule.RootEntityType);
         job.Schedule = schedule;
-        job.NextRunAt = CleanupSchedule.NextRun(schedule, job.Enabled, now);
+        job.NextRunAt = CleanupSchedule.NextRun(
+            schedule,
+            job.Enabled,
+            now);
         job.UpdatedBy = currentUser.GetUserId()?.ToString();
 
         await writeService.UpdateRuleAsync(job, ct);

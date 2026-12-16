@@ -27,6 +27,9 @@ public sealed class RunCleanupJobHandler(
 
         var operatorId = currentUser.GetUserId()?.ToString() ?? "unknown";
 
-        await writeService.RequestRunAsync(job.Id, operatorId, ct);
+        await writeService.RequestRunAsync(
+            job.Id,
+            operatorId,
+            ct);
     }
 }

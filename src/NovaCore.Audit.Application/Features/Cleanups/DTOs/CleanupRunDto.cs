@@ -17,7 +17,7 @@ public sealed record CleanupRunDto(
     DateTime? FinishedAt)
 {
     /// <summary>
-    /// Copies a stored run.
+    /// Copies a stored run
     /// </summary>
     /// <param name="run">Cleanup run</param>
     /// <returns>The DTO</returns>

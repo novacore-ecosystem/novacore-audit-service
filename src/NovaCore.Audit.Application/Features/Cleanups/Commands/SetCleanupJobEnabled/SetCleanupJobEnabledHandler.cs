@@ -24,7 +24,10 @@ public sealed class SetCleanupJobEnabledHandler(
             ?? throw new NotFoundException(nameof(AuditCleanupJob), request.Id);
 
         var now = timeProvider.GetUtcNow().UtcDateTime;
-        var nextRunAt = CleanupSchedule.NextRun(job.Schedule, request.Enabled, now);
+        var nextRunAt = CleanupSchedule.NextRun(
+            job.Schedule,
+            request.Enabled,
+            now);
         var operatorId = currentUser.GetUserId()?.ToString();
 
         await writeService.SetEnabledAsync(

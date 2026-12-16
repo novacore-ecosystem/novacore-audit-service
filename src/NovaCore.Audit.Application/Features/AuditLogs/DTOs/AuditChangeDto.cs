@@ -6,7 +6,7 @@ public sealed record AuditChangeDto(
     string? NewValue)
 {
     /// <summary>
-    /// Copies a stored change.
+    /// Copies a stored change
     /// </summary>
     /// <param name="change">Stored change</param>
     /// <returns>The DTO</returns>

@@ -34,7 +34,10 @@ public sealed class CreateCleanupJobHandler(
             RootEntityType = CleanupText.Optional(rule.RootEntityType),
             Schedule = schedule,
             Enabled = request.Enabled,
-            NextRunAt = CleanupSchedule.NextRun(schedule, request.Enabled, now),
+            NextRunAt = CleanupSchedule.NextRun(
+                schedule,
+                request.Enabled,
+                now),
             CreatedBy = operatorId,
             UpdatedBy = operatorId,
         };

@@ -5,7 +5,7 @@ namespace NovaCore.Audit.Application.Abstractions.Persistence.Cleanups;
 public interface ICleanupJobWriteService
 {
     /// <summary>
-    /// Stores a new job.
+    /// Stores a new job
     /// </summary>
     /// <param name="job">Cleanup job</param>
     Task AddAsync(
@@ -13,7 +13,7 @@ public interface ICleanupJobWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Saves the changed rule and schedule of a job.
+    /// Saves the changed rule and schedule of a job
     /// </summary>
     /// <param name="job">Cleanup job</param>
     Task UpdateRuleAsync(
@@ -21,7 +21,7 @@ public interface ICleanupJobWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Turns the schedule of a job on or off.
+    /// Turns the schedule of a job on or off
     /// </summary>
     /// <param name="id">Job id</param>
     /// <param name="enabled">Is enabled</param>
@@ -35,7 +35,7 @@ public interface ICleanupJobWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Asks for one run as soon as possible.
+    /// Asks for one run as soon as possible
     /// </summary>
     /// <param name="id">Job id</param>
     /// <param name="requestedBy">Operator</param>
@@ -45,7 +45,7 @@ public interface ICleanupJobWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Records a finished run and schedules the next one.
+    /// Records a finished run and schedules the next one
     /// </summary>
     /// <param name="id">Job id</param>
     /// <param name="ranAt">Time of the run</param>
@@ -57,7 +57,7 @@ public interface ICleanupJobWriteService
         CancellationToken ct = default);
 
     /// <summary>
-    /// Removes a job; its runs are kept.
+    /// Removes a job; its runs are kept
     /// </summary>
     /// <param name="id">Job id</param>
     Task DeleteAsync(
