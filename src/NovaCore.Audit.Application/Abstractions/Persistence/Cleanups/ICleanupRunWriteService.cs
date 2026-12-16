@@ -1,5 +1,3 @@
-using NovaCore.Audit.Domain.Cleanups;
-
 namespace NovaCore.Audit.Application.Abstractions.Persistence.Cleanups;
 
 public interface ICleanupRunWriteService

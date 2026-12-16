@@ -1,5 +1,3 @@
-using NovaCore.Audit.Application.Abstractions.Tenancy;
-
 namespace NovaCore.Audit.Application.Common;
 
 public static class TenantContextExtensions

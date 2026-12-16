@@ -1,5 +1,3 @@
-using NovaCore.Audit.Domain.Cleanups;
-
 namespace NovaCore.Audit.Application.Features.Cleanups.DTOs;
 
 public sealed record CleanupJobDto
