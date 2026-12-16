@@ -10,7 +10,7 @@ using NovaCore.Audit.Infrastructure.Messaging.Configuration;
 namespace NovaCore.Audit.Infrastructure.Messaging.Consumers;
 
 /// <summary>
-/// Records the audit events of every source; a message it cannot store fails, so the inbox retries it.
+/// Records the audit events of every source; a message it cannot store fails, so the inbox retries it
 /// </summary>
 public sealed class AuditEventConsumer(
     ISender sender,
@@ -29,7 +29,9 @@ public sealed class AuditEventConsumer(
         IReadOnlyDictionary<string, string> headers,
         CancellationToken ct = default)
     {
-        var auditEvent = JsonSerializer.Deserialize<AuditIntegrationEvent>(message, _serializerOptions)
+        var auditEvent = JsonSerializer.Deserialize<AuditIntegrationEvent>(
+            message,
+            _serializerOptions)
             ?? throw new InvalidOperationException("The message is not an audit event.");
 
         // Only a message published through an outbox has an id to recognise a redelivery by
@@ -45,7 +47,7 @@ public sealed class AuditEventConsumer(
     }
 
     /// <summary>
-    /// Names the topic a source publishes its audit events to.
+    /// Names the topic a source publishes its audit events to
     /// </summary>
     /// <param name="source">Topic prefix</param>
     /// <returns>The topic</returns>
@@ -53,7 +55,7 @@ public sealed class AuditEventConsumer(
         => $"{source}.{nameof(AuditIntegrationEvent).ToLowerInvariant()}";
 
     /// <summary>
-    /// Reads a header holding a guid.
+    /// Reads a header holding a guid
     /// </summary>
     /// <param name="headers">Message headers</param>
     /// <param name="name">Header name</param>
@@ -61,5 +63,7 @@ public sealed class AuditEventConsumer(
     private static Guid? ReadGuid(
         IReadOnlyDictionary<string, string> headers,
         string name)
-        => Guid.TryParse(headers.GetValueOrDefault(name), out var value) ? value : null;
+        => Guid.TryParse(headers.GetValueOrDefault(name), out var value)
+            ? value
+            : null;
 }

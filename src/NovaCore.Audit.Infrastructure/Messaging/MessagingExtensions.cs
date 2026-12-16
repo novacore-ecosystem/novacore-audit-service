@@ -18,7 +18,7 @@ namespace NovaCore.Audit.Infrastructure.Messaging;
 public static class MessagingExtensions
 {
     /// <summary>
-    /// Registers the audit consumer, Kafka and the inbox that retries failed messages.
+    /// Registers the audit consumer, Kafka and the inbox that retries failed messages
     /// </summary>
     /// <remarks>
     /// The use cases must be registered first.
@@ -32,9 +32,12 @@ public static class MessagingExtensions
         IConfiguration configuration,
         IMongoDatabase database)
     {
-        services.AddOptions<MessagingSourceSettings>()
+        services
+            .AddOptions<MessagingSourceSettings>()
             .Bind(configuration.GetSection(MessagingSourceSettings.Section))
-            .Validate(HasSources, "Messaging:Sources needs at least one topic prefix and no empty one.")
+            .Validate(
+                HasSources,
+                "Messaging:Sources needs at least one topic prefix and no empty one.")
             .ValidateOnStart();
         services.AddScoped<IIntegrationEventConsumer, AuditEventConsumer>();
 
@@ -52,7 +55,7 @@ public static class MessagingExtensions
     }
 
     /// <summary>
-    /// Registers Kafka and the outbox that feeds it.
+    /// Registers Kafka and the outbox that feeds it
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -65,9 +68,8 @@ public static class MessagingExtensions
 
         return services.AddEventOutbox(configuration, database);
     }
-
     /// <summary>
-    /// Registers Kafka and the outbox that feeds it.
+    /// Registers Kafka and the outbox that feeds it
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -78,8 +80,12 @@ public static class MessagingExtensions
         IConfiguration configuration,
         IMongoDatabase database)
     {
-        var kafka = configuration.GetSection("Kafka").Get<KafkaOptions>() ?? new();
-        var outbox = configuration.GetSection("Outbox").Get<OutboxOptions>() ?? new();
+        var kafka = configuration
+            .GetSection("Kafka")
+            .Get<KafkaOptions>() ?? new();
+        var outbox = configuration
+            .GetSection("Outbox")
+            .Get<OutboxOptions>() ?? new();
         outbox.TopicPrefix = ServiceNames.Self;
 
         services.AddKafkaMessaging(ServiceNames.Self, kafka);
@@ -94,7 +100,7 @@ public static class MessagingExtensions
     }
 
     /// <summary>
-    /// Whether the sources are usable.
+    /// Whether the sources are usable
     /// </summary>
     /// <param name="settings">Settings</param>
     /// <returns>True when every prefix is filled</returns>
@@ -103,7 +109,7 @@ public static class MessagingExtensions
             && settings.Sources.All(x => !string.IsNullOrWhiteSpace(x));
 
     /// <summary>
-    /// Builds inbox options whose retries double from two seconds up to five minutes.
+    /// Builds inbox options whose retries double from two seconds up to five minutes
     /// </summary>
     /// <param name="configuration">Configuration</param>
     /// <returns>Options, overridden by the Inbox section</returns>

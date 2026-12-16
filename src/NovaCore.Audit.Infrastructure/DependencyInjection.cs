@@ -13,7 +13,7 @@ public static class DependencyInjection
     private const string _defaultDatabase = "nova_core";
 
     /// <summary>
-    /// Registers event consumption, the actor lookup and the cleanup worker.
+    /// Registers event consumption, the actor lookup and the cleanup worker
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -33,7 +33,7 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Opens the Mongo database of the inbox and the background jobs.
+    /// Opens the Mongo database of the inbox and the background jobs
     /// </summary>
     /// <param name="configuration">Configuration</param>
     /// <returns>The database</returns>
@@ -42,6 +42,7 @@ public static class DependencyInjection
         var connectionString = configuration.GetConnectionString("MongoDB")
             ?? throw new InvalidOperationException("ConnectionStrings:MongoDB is not configured.");
 
-        return new MongoClient(connectionString).GetDatabase(configuration["Mongo:Database"] ?? _defaultDatabase);
+        return new MongoClient(connectionString).GetDatabase(
+            configuration["Mongo:Database"] ?? _defaultDatabase);
     }
 }
