@@ -5,7 +5,6 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using NovaCore.BuildingBlock.Persistence.Mongo.DependencyInjection;
 
 using NovaCore.Audit.Application.Abstractions.Persistence.AuditLogs;
-using NovaCore.Audit.Application.Abstractions.Persistence.Cleanups;
 using NovaCore.Audit.Persistence.Contexts.AuditLogs.Read;
 using NovaCore.Audit.Persistence.Contexts.AuditLogs.Write;
 using NovaCore.Audit.Persistence.Contexts.Cleanups.Read;

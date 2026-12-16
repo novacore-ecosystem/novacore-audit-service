@@ -1,5 +1,3 @@
-using NovaCore.Audit.Application.Abstractions.Persistence.Cleanups;
-
 namespace NovaCore.Audit.Persistence.Contexts.Cleanups.Read;
 
 public sealed class CleanupJobReadService(
