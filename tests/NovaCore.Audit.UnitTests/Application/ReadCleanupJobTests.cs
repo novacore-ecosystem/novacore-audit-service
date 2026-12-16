@@ -1,9 +1,5 @@
-using NovaCore.Audit.Application.Abstractions.Persistence.Cleanups;
-using NovaCore.Audit.Application.Abstractions.Tenancy;
 using NovaCore.Audit.Application.Features.Cleanups.Queries.GetCleanupJob;
 using NovaCore.Audit.Application.Features.Cleanups.Queries.ListCleanupJobs;
-using NovaCore.Audit.Domain.Cleanups;
-using NovaCore.BuildingBlock.Application.Exceptions;
 
 namespace NovaCore.Audit.UnitTests.Application;
 

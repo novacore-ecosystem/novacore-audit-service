@@ -1,6 +1,4 @@
-using NovaCore.Audit.Application.Abstractions.Persistence.AuditLogs;
 using NovaCore.Audit.Application.Features.AuditLogs.Commands.RecordAuditLog;
-using NovaCore.Audit.Domain.AuditLogs;
 
 namespace NovaCore.Audit.UnitTests.Application;
 

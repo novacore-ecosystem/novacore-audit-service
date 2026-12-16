@@ -1,5 +1,3 @@
-using MongoDB.Driver;
-
 using NovaCore.Audit.Persistence.Engine;
 using NovaCore.BuildingBlock.Mongo;
 

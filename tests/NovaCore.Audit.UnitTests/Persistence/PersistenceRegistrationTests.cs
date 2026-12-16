@@ -1,8 +1,3 @@
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-
-using NovaCore.Audit.Application.Abstractions.Persistence.AuditLogs;
-using NovaCore.Audit.Application.Abstractions.Persistence.Cleanups;
 using NovaCore.Audit.Persistence;
 
 namespace NovaCore.Audit.UnitTests.Persistence;

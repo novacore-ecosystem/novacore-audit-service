@@ -1,8 +1,5 @@
-using NovaCore.Audit.Application.Abstractions.Persistence.AuditLogs;
-using NovaCore.Audit.Application.Abstractions.Persistence.Cleanups;
 using NovaCore.Audit.Application.Features.Cleanups.Commands.RunDueCleanups;
 using NovaCore.Audit.Application.Features.Cleanups.Common;
-using NovaCore.Audit.Domain.Cleanups;
 using NovaCore.Audit.Domain.Cleanups.Enums;
 
 namespace NovaCore.Audit.UnitTests.Application;

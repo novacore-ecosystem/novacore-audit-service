@@ -1,8 +1,5 @@
-using MongoDB.Bson;
 using MongoDB.Bson.Serialization;
-using MongoDB.Driver;
 
-using NovaCore.Audit.Domain.AuditLogs;
 using NovaCore.Audit.Persistence.Engine;
 
 namespace NovaCore.Audit.UnitTests.Persistence;

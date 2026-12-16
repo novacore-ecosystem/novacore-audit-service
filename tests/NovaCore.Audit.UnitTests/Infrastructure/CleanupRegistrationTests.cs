@@ -1,9 +1,6 @@
 using MediatR;
 
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 
-using MongoDB.Driver;
 
 using NovaCore.Audit.Application.Features.Cleanups.Commands.RunDueCleanups;
 using NovaCore.Audit.Infrastructure.Cleanups;

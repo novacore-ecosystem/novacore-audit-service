@@ -4,15 +4,12 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 
 using NovaCore.Audit.API;
 using NovaCore.Audit.API.Security;
 using NovaCore.Audit.Application;
 using NovaCore.Audit.Infrastructure;
 using NovaCore.Audit.Persistence;
-using NovaCore.BuildingBlock.Application.Exceptions;
 using NovaCore.BuildingBlock.SharedKernel.Constants;
 
 namespace NovaCore.Audit.UnitTests.API;

@@ -1,6 +1,3 @@
-using NovaCore.Audit.Application.Abstractions.Persistence.Cleanups;
-using NovaCore.Audit.Domain.Cleanups;
-
 namespace NovaCore.Audit.UnitTests;
 
 public static class CleanupFixture

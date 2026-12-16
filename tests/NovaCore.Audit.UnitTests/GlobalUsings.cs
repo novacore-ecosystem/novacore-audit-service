@@ -1,7 +1,15 @@
+global using Microsoft.Extensions.Configuration;
+global using Microsoft.Extensions.DependencyInjection;
+global using MongoDB.Bson;
+global using MongoDB.Driver;
 global using NSubstitute;
-
-global using Shouldly;
-
-global using Xunit;
-
+global using NovaCore.Audit.Application.Abstractions.Persistence.AuditLogs;
+global using NovaCore.Audit.Application.Abstractions.Persistence.Cleanups;
+global using NovaCore.Audit.Application.Abstractions.Tenancy;
+global using NovaCore.Audit.Domain.AuditLogs;
+global using NovaCore.Audit.Domain.Cleanups;
+global using NovaCore.BuildingBlock.Application.Abstractions.Services;
+global using NovaCore.BuildingBlock.Application.Exceptions;
 global using NovaCore.BuildingBlock.Messaging.Audit;
+global using Shouldly;
+global using Xunit;

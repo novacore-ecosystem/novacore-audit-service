@@ -1,8 +1,4 @@
-using MongoDB.Bson;
-using MongoDB.Driver;
-
 using NovaCore.Audit.Application.Features.AuditLogs.DTOs;
-using NovaCore.Audit.Domain.AuditLogs;
 using NovaCore.Audit.Persistence.Contexts.AuditLogs;
 using NovaCore.Audit.Persistence.Contexts.AuditLogs.Read;
 using NovaCore.Audit.Persistence.Engine;

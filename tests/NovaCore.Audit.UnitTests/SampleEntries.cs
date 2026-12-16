@@ -1,5 +1,3 @@
-using NovaCore.Audit.Domain.AuditLogs;
-
 namespace NovaCore.Audit.UnitTests;
 
 public static class SampleEntries

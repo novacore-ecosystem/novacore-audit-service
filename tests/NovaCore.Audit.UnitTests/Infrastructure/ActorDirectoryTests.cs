@@ -1,11 +1,8 @@
 using Grpc.Core;
 
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
 using NovaCore.Audit.Infrastructure.Actors;
-using NovaCore.BuildingBlock.Application.Abstractions.Services;
 using NovaCore.BuildingBlock.Contract.Grpc.Users.V1;
 
 namespace NovaCore.Audit.UnitTests.Infrastructure;

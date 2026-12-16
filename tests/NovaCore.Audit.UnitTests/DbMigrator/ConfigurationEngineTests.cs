@@ -1,6 +1,3 @@
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-
 using NovaCore.Audit.DbMigrator.Hosting;
 using NovaCore.Audit.Persistence.Engine;
 using NovaCore.BuildingBlock.Messaging.Outbox.Publishing;

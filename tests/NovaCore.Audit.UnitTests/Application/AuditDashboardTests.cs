@@ -1,10 +1,7 @@
-using NovaCore.Audit.Application.Abstractions.Persistence.AuditLogs;
-using NovaCore.Audit.Application.Abstractions.Tenancy;
 using NovaCore.Audit.Application.Features.AuditLogs.DTOs;
 using NovaCore.Audit.Application.Features.AuditLogs.Queries.GetAuditLogFacets;
 using NovaCore.Audit.Application.Features.AuditLogs.Queries.GetAuditLogStatistics;
 using NovaCore.Audit.Application.Features.AuditLogs.Queries.GetAuditStorage;
-using NovaCore.BuildingBlock.Application.Exceptions;
 
 namespace NovaCore.Audit.UnitTests.Application;
 
