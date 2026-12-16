@@ -15,29 +15,32 @@ public sealed class UpdateCleanupJobEndpoint : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapPut("/admin/cleanup-jobs/{id:guid}", async (
-            [FromRoute] Guid id,
-            [FromBody] UpdateCleanupJobRequest request,
-            [FromServices] ISender sender,
-            CancellationToken ct = default) =>
-        {
-            var rule = new CleanupJobRule
-            {
-                Name = request.Name,
-                RetentionDays = request.RetentionDays,
-                Service = request.Service,
-                TenantId = request.TenantId,
-                RootEntityType = request.RootEntityType,
-                Schedule = request.Schedule,
-            };
-            var command = new UpdateCleanupJobCommand(id, rule);
-            await sender.Send(command, ct);
-            return ApiResponse<Guid>.Ok(id);
-        })
-        .WithTags("Cleanups (Admin)")
-        .RequirePermissions(AuditPermissions.AuditLog.Manage)
-        .WithSummary("Audit_UpdateCleanupJob")
-        .WithDisplayName("Update Cleanup Job API")
-        .Produces<ApiResponse<Guid>>();
+        app
+            .MapPut(
+                "/admin/cleanup-jobs/{id:guid}",
+                async (
+                    [FromRoute] Guid id,
+                    [FromBody] UpdateCleanupJobRequest request,
+                    [FromServices] ISender sender,
+                    CancellationToken ct = default) =>
+                {
+                    var rule = new CleanupJobRule
+                    {
+                        Name = request.Name,
+                        RetentionDays = request.RetentionDays,
+                        Service = request.Service,
+                        TenantId = request.TenantId,
+                        RootEntityType = request.RootEntityType,
+                        Schedule = request.Schedule,
+                    };
+                    var command = new UpdateCleanupJobCommand(id, rule);
+                    await sender.Send(command, ct);
+                    return ApiResponse<Guid>.Ok(id);
+                })
+            .WithTags("Cleanups (Admin)")
+            .RequirePermissions(AuditPermissions.AuditLog.Manage)
+            .WithSummary("Audit_UpdateCleanupJob")
+            .WithDisplayName("Update Cleanup Job API")
+            .Produces<ApiResponse<Guid>>();
     }
 }

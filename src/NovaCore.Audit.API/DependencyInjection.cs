@@ -21,7 +21,7 @@ namespace NovaCore.Audit.API;
 
 public static class DependencyInjection
 {
-    /// <summary>CORS policy of browser callers.</summary>
+    /// <summary>CORS policy of browser callers</summary>
     internal const string CorsPolicy = "browser";
 
     internal static readonly SwaggerDocOptions SwaggerOptions = new()
@@ -31,11 +31,11 @@ public static class DependencyInjection
         RoutePrefix = "/api/audit",
         ContactUrl = "http://localhost:5100",
         UiTitle = "Audit Service",
-        IncludeJwtBearerAuth = true
+        IncludeJwtBearerAuth = true,
     };
 
     /// <summary>
-    /// Registers the HTTP surface.
+    /// Registers the HTTP surface
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -50,10 +50,13 @@ public static class DependencyInjection
             .AddScoped<ITenantContext, ClaimsTenantContext>()
             .AddTokenAuthentication(configuration)
             .AddBuildingBlockAuthorization()
-            .ConfigureHttpJsonOptions(options => options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()))
+            .ConfigureHttpJsonOptions(options => options.SerializerOptions.Converters.Add(
+                new JsonStringEnumConverter()))
             .AddSwaggerDocumentation(SwaggerOptions)
             .AddCors(configuration)
-            .AddCarter(new DependencyContextAssemblyCatalog(typeof(DependencyInjection).Assembly))
+            .AddCarter(
+                new DependencyContextAssemblyCatalog(
+                    typeof(DependencyInjection).Assembly))
             .AddHealthCheckServices()
             .AddDeadLetters();
 
@@ -61,15 +64,17 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Reads the browser origins.
+    /// Reads the browser origins
     /// </summary>
     /// <param name="configuration">Configuration</param>
     /// <returns>A collection of origins</returns>
     internal static string[] GetAllowedOrigins(IConfiguration configuration)
-        => configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+        => configuration
+            .GetSection("Cors:AllowedOrigins")
+            .Get<string[]>() ?? [];
 
     /// <summary>
-    /// Validates access tokens.
+    /// Validates access tokens
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -78,17 +83,25 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.AddOptions<JwtSettings>()
+        services
+            .AddOptions<JwtSettings>()
             .Bind(configuration.GetSection(JwtSettings.Section))
-            .Validate(HasSigningSettings, "Jwt needs SecretKey of at least 32 characters, Issuer and Audience.")
+            .Validate(
+                HasSigningSettings,
+                "Jwt needs SecretKey of at least 32 characters, Issuer and Audience.")
             .ValidateOnStart();
 
-        services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
-        services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
+        services
+            .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer();
+        services
+            .AddOptions<JwtBearerOptions>(
+                JwtBearerDefaults.AuthenticationScheme)
             .Configure<IOptions<JwtSettings>>((bearer, jwt) =>
             {
                 var settings = jwt.Value;
-                bearer.TokenValidationParameters.IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(settings.SecretKey));
+                bearer.TokenValidationParameters.IssuerSigningKey = new SymmetricSecurityKey(
+                    Encoding.UTF8.GetBytes(settings.SecretKey));
                 bearer.TokenValidationParameters.ValidIssuer = settings.Issuer;
                 bearer.TokenValidationParameters.ValidAudience = settings.Audience;
                 bearer.TokenValidationParameters.ValidateIssuerSigningKey = true;
@@ -99,7 +112,7 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Allows the configured browser origins; none means no cross-origin access.
+    /// Allows the configured browser origins; none means no cross-origin access
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -116,19 +129,22 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Exposes events that kept failing, to read them and run them again.
+    /// Exposes events that kept failing, to read them and run them again
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <returns>The same collection</returns>
-    private static IServiceCollection AddDeadLetters(this IServiceCollection services)
+    private static IServiceCollection AddDeadLetters(
+        this IServiceCollection services)
     {
         var read = new DeadLetterEndpoint
         {
-            Protect = builder => builder.RequirePermissions(AuditPermissions.AuditLog.View),
+            Protect = builder => builder.RequirePermissions(
+                AuditPermissions.AuditLog.View),
         };
         var retry = new DeadLetterEndpoint
         {
-            Protect = builder => builder.RequirePermissions(AuditPermissions.AuditLog.Manage),
+            Protect = builder => builder.RequirePermissions(
+                AuditPermissions.AuditLog.Manage),
         };
         var options = new DeadLetterEndpointOptions
         {
@@ -144,7 +160,7 @@ public static class DependencyInjection
     }
 
     /// <summary>
-    /// Whether the signing settings are complete.
+    /// Whether the signing settings are complete
     /// </summary>
     /// <param name="settings">JWT settings</param>
     /// <returns>True when complete</returns>

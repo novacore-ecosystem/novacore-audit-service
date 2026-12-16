@@ -8,7 +8,7 @@ namespace NovaCore.Audit.API;
 public static class ApplicationPipeline
 {
     /// <summary>
-    /// Configures the request pipeline.
+    /// Configures the request pipeline
     /// </summary>
     /// <param name="app">Web application</param>
     /// <returns>The same application</returns>
@@ -27,7 +27,7 @@ public static class ApplicationPipeline
     }
 
     /// <summary>
-    /// Maps REST and health endpoints.
+    /// Maps REST and health endpoints
     /// </summary>
     /// <param name="app">Web application</param>
     private static void MapEndpoints(this WebApplication app)

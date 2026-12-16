@@ -29,12 +29,24 @@ builder.Configuration
         optional: true,
         reloadOnChange: false);
 
-var vault = builder.Configuration.GetSection("Vault").Get<VaultOptions>() ?? new();
+var vault = builder.Configuration
+    .GetSection("Vault")
+    .Get<VaultOptions>() ?? new();
 await builder.Configuration.AddVaultSecretsAsync(vault);
 
 builder.Host.UseSerilog((context, config) => config
-    .ConfigureAppLogging("audit-api", context.Configuration.GetSection("Logging:App").Get<AppLoggingOptions>())
-    .WriteToSeq(context.Configuration.GetSection("Logging:Seq").Get<SeqLoggingOptions>() ?? new() { Enabled = false }));
+    .ConfigureAppLogging(
+        "audit-api",
+        context.Configuration
+            .GetSection("Logging:App")
+            .Get<AppLoggingOptions>())
+    .WriteToSeq(
+        context.Configuration
+            .GetSection("Logging:Seq")
+            .Get<SeqLoggingOptions>() ?? new()
+            {
+                Enabled = false,
+            }));
 
 builder.Services
     .AddPersistence(builder.Configuration)
@@ -43,7 +55,12 @@ builder.Services
     .AddPresentation(builder.Configuration)
     .AddOtlpTracing(
         "audit-api",
-        builder.Configuration.GetSection("Tracing").Get<TracingOptions>() ?? new() { Enabled = false },
+        builder.Configuration
+            .GetSection("Tracing")
+            .Get<TracingOptions>() ?? new()
+            {
+                Enabled = false,
+            },
         tracing => tracing
         .AddKafkaMessagingTracing()
         .AddInfrastructureTracing());
