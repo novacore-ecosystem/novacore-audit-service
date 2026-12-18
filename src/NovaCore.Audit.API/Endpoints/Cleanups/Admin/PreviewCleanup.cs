@@ -11,28 +11,36 @@ public sealed record PreviewCleanupRequest(
 
 public sealed class PreviewCleanupEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Preview Cleanup API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can preview cleanup.",
+        "",
+        "## Notes",
+        "- Requires permission `audit:manage`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapPost(
-                "/admin/cleanup-jobs/preview",
-                async (
-                    [FromBody] PreviewCleanupRequest request,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var query = new PreviewCleanupQuery(
-                        request.RetentionDays,
-                        request.Service,
-                        request.TenantId,
-                        request.RootEntityType);
-                    var response = await sender.Send(query, ct);
-                    return ApiResponse<CleanupPreviewDto>.Ok(response);
-                })
-            .WithTags("Cleanups (Admin)")
-            .RequirePermissions(AuditPermissions.AuditLog.Manage)
-            .WithSummary("Audit_PreviewCleanup")
-            .WithDisplayName("Preview Cleanup API")
-            .Produces<ApiResponse<CleanupPreviewDto>>();
+        app.MapPost("/admin/cleanup-jobs/preview", async (
+            [FromBody] PreviewCleanupRequest request,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var query = new PreviewCleanupQuery(
+                request.RetentionDays,
+                request.Service,
+                request.TenantId,
+                request.RootEntityType);
+            var response = await sender.Send(query, ct);
+            return ApiResponse<CleanupPreviewDto>.Ok(response);
+        })
+        .WithTags("Cleanups (Admin)")
+        .RequirePermissions(AuditPermissions.AuditLog.Manage)
+        .WithSummary("Audit_PreviewCleanup")
+        .WithDisplayName("Preview Cleanup API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<CleanupPreviewDto>>();
     }
 }

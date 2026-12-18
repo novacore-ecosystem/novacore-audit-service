@@ -5,24 +5,33 @@ namespace NovaCore.Audit.API.Endpoints.AuditLogs.Admin;
 
 public sealed class GetAuditLogEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Get Audit Log API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can get audit log.",
+        "",
+        "## Notes",
+        "- Requires permission `audit:view`.",
+        "- Route values: `id`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapGet(
-                "/admin/audit-logs/{id:guid}",
-                async (
-                    [FromRoute] Guid id,
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var query = new GetAuditLogQuery(id);
-                    var response = await sender.Send(query, ct);
-                    return ApiResponse<AuditLogDto>.Ok(response);
-                })
-            .WithTags("AuditLogs (Admin)")
-            .RequirePermissions(AuditPermissions.AuditLog.View)
-            .WithSummary("Audit_GetAuditLog")
-            .WithDisplayName("Get Audit Log API")
-            .Produces<ApiResponse<AuditLogDto>>();
+        app.MapGet("/admin/audit-logs/{id:guid}", async (
+            [FromRoute] Guid id,
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var query = new GetAuditLogQuery(id);
+            var response = await sender.Send(query, ct);
+            return ApiResponse<AuditLogDto>.Ok(response);
+        })
+        .WithTags("AuditLogs (Admin)")
+        .RequirePermissions(AuditPermissions.AuditLog.View)
+        .WithSummary("Audit_GetAuditLog")
+        .WithDisplayName("Get Audit Log API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<AuditLogDto>>();
     }
 }

@@ -5,23 +5,31 @@ namespace NovaCore.Audit.API.Endpoints.Cleanups.Admin;
 
 public sealed class ListCleanupJobsEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# List Cleanup Jobs API",
+        "",
+        "## User story",
+        "As a user with the right permission, I can list cleanup jobs.",
+        "",
+        "## Notes",
+        "- Requires permission `audit:manage`.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app
-            .MapGet(
-                "/admin/cleanup-jobs",
-                async (
-                    [FromServices] ISender sender,
-                    CancellationToken ct = default) =>
-                {
-                    var query = new ListCleanupJobsQuery();
-                    var response = await sender.Send(query, ct);
-                    return ApiResponse<IReadOnlyList<CleanupJobDto>>.Ok(response);
-                })
-            .WithTags("Cleanups (Admin)")
-            .RequirePermissions(AuditPermissions.AuditLog.Manage)
-            .WithSummary("Audit_ListCleanupJobs")
-            .WithDisplayName("List Cleanup Jobs API")
-            .Produces<ApiResponse<IReadOnlyList<CleanupJobDto>>>();
+        app.MapGet("/admin/cleanup-jobs", async (
+            [FromServices] ISender sender,
+            CancellationToken ct = default) =>
+        {
+            var query = new ListCleanupJobsQuery();
+            var response = await sender.Send(query, ct);
+            return ApiResponse<IReadOnlyList<CleanupJobDto>>.Ok(response);
+        })
+        .WithTags("Cleanups (Admin)")
+        .RequirePermissions(AuditPermissions.AuditLog.Manage)
+        .WithSummary("Audit_ListCleanupJobs")
+        .WithDisplayName("List Cleanup Jobs API")
+        .WithDescription(API_DESC.JoinToString("\n"))
+        .Produces<ApiResponse<IReadOnlyList<CleanupJobDto>>>();
     }
 }
