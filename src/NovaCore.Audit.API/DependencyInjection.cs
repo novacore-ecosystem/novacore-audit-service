@@ -51,7 +51,7 @@ public static class DependencyInjection
             .AddTokenAuthentication(configuration)
             .AddBuildingBlockAuthorization()
             .ConfigureHttpJsonOptions(options => options.SerializerOptions.Converters.Add(
-                new JsonStringEnumConverter()))
+                new JsonStringEnumConverter(allowIntegerValues: false)))
             .AddSwaggerDocumentation(SwaggerOptions)
             .AddCors(configuration)
             .AddCarter(
