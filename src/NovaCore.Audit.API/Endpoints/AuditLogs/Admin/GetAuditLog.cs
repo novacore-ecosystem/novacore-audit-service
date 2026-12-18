@@ -9,11 +9,12 @@ public sealed class GetAuditLogEndpoint : ICarterModule
         "# Get Audit Log API",
         "",
         "## User story",
-        "As a user with the right permission, I can get audit log.",
+        "As an auditor, I open one audit entry to see who did what and which fields changed.",
         "",
         "## Notes",
         "- Requires permission `audit:view`.",
         "- Route values: `id`.",
+        "- Returns 404 when the entry does not exist or is outside the caller's tenant scope.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

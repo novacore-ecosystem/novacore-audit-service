@@ -8,11 +8,13 @@ public sealed class RunCleanupJobEndpoint : ICarterModule
         "# Run Cleanup Job API",
         "",
         "## User story",
-        "As a user with the right permission, I can run cleanup job.",
+        "As a platform operator, I start a cleanup rule right now.",
         "",
         "## Notes",
         "- Requires permission `audit:manage`.",
         "- Route values: `id`.",
+        "- Platform operators only. Returns 202 Accepted: the run executes in the background, follow it in the run history.",
+        "- Fails with 409 when cleanup is turned off in the service settings.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

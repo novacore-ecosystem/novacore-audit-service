@@ -9,10 +9,11 @@ public sealed class ListCleanupJobsEndpoint : ICarterModule
         "# List Cleanup Jobs API",
         "",
         "## User story",
-        "As a user with the right permission, I can list cleanup jobs.",
+        "As a platform operator, I list all cleanup rules.",
         "",
         "## Notes",
         "- Requires permission `audit:manage`.",
+        "- Platform operators only.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -8,11 +8,12 @@ public sealed class EnableCleanupJobEndpoint : ICarterModule
         "# Enable Cleanup Job API",
         "",
         "## User story",
-        "As a user with the right permission, I can enable cleanup job.",
+        "As a platform operator, I resume a paused cleanup rule.",
         "",
         "## Notes",
         "- Requires permission `audit:manage`.",
         "- Route values: `id`.",
+        "- Platform operators only.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

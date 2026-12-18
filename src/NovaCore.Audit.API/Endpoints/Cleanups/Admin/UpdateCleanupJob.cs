@@ -17,11 +17,12 @@ public sealed class UpdateCleanupJobEndpoint : ICarterModule
         "# Update Cleanup Job API",
         "",
         "## User story",
-        "As a user with the right permission, I can update cleanup job.",
+        "As a platform operator, I change the name, retention, scope or schedule of a cleanup rule.",
         "",
         "## Notes",
         "- Requires permission `audit:manage`.",
         "- Route values: `id`.",
+        "- Platform operators only. Same validation as create; `enabled` is changed with the enable and disable endpoints.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

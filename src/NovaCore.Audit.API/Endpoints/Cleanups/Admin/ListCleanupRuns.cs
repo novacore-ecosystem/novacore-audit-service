@@ -9,10 +9,11 @@ public sealed class ListCleanupRunsEndpoint : ICarterModule
         "# List Cleanup Runs API",
         "",
         "## User story",
-        "As a user with the right permission, I can list cleanup runs.",
+        "As a platform operator, I review past cleanup runs and how many entries each deleted.",
         "",
         "## Notes",
         "- Requires permission `audit:manage`.",
+        "- Platform operators only. Filter with `jobId` for one rule. `page` starts at 1, `pageSize` is 1 to 100.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

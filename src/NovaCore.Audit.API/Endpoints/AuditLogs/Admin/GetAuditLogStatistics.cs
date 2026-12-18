@@ -9,10 +9,11 @@ public sealed class GetAuditLogStatisticsEndpoint : ICarterModule
         "# Get Audit Log Statistics API",
         "",
         "## User story",
-        "As a user with the right permission, I can get audit log statistics.",
+        "As an auditor, I see counts of audit entries for a period to spot unusual activity.",
         "",
         "## Notes",
         "- Requires permission `audit:view`.",
+        "- All filters are optional; `from` and `to` are UTC date-times.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

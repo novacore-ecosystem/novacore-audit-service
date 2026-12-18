@@ -9,10 +9,11 @@ public sealed class GetAuditLogFacetsEndpoint : ICarterModule
         "# Get Audit Log Filters API",
         "",
         "## User story",
-        "As a user with the right permission, I can get audit log facets.",
+        "As an auditor, I load the distinct services, entity types and actions to fill my filter dropdowns.",
         "",
         "## Notes",
         "- Requires permission `audit:view`.",
+        "- Use the returned values as inputs of the list and statistics filters.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

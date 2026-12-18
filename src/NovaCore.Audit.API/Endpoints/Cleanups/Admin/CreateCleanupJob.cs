@@ -18,10 +18,14 @@ public sealed class CreateCleanupJobEndpoint : ICarterModule
         "# Create Cleanup Job API",
         "",
         "## User story",
-        "As a user with the right permission, I can create cleanup job.",
+        "As a platform operator, I define a rule that deletes audit entries older than a retention period.",
         "",
         "## Notes",
         "- Requires permission `audit:manage`.",
+        "- Platform operators only.",
+        "- `name` is required (max 200). `retentionDays` cannot be lower than the configured minimum (30 by default).",
+        "- `schedule` is optional: a five-field cron expression in UTC. Without it the job only runs on demand.",
+        "- `service`, `tenantId` and `rootEntityType` narrow the entries the rule deletes; leave them empty to cover everything.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -15,10 +15,11 @@ public sealed class PreviewCleanupEndpoint : ICarterModule
         "# Preview Cleanup API",
         "",
         "## User story",
-        "As a user with the right permission, I can preview cleanup.",
+        "As a platform operator, I see how many entries a rule would delete before saving it.",
         "",
         "## Notes",
         "- Requires permission `audit:manage`.",
+        "- Platform operators only. Nothing is deleted. `retentionDays` follows the same minimum as a real rule.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

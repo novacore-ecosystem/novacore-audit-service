@@ -9,10 +9,11 @@ public sealed class GetAuditStorageEndpoint : ICarterModule
         "# Get Audit Storage API",
         "",
         "## User story",
-        "As a user with the right permission, I can get audit storage.",
+        "As a platform operator, I check how much audit data is stored.",
         "",
         "## Notes",
         "- Requires permission `audit:view`.",
+        "- Platform operators only; a caller that belongs to a tenant gets 403.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

@@ -9,10 +9,11 @@ public sealed class GetEntityHistoryEndpoint : ICarterModule
         "# Get Entity History API",
         "",
         "## User story",
-        "As a user with the right permission, I can get entity history.",
+        "As an auditor, I read the full change history of one business object, newest first.",
         "",
         "## Notes",
         "- Requires permission `audit:view`.",
+        "- `rootType` and `rootId` are required. `page` starts at 1, `pageSize` is 1 to 100 (default 20).",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

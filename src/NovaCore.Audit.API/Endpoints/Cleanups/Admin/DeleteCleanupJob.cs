@@ -8,11 +8,12 @@ public sealed class DeleteCleanupJobEndpoint : ICarterModule
         "# Delete Cleanup Job API",
         "",
         "## User story",
-        "As a user with the right permission, I can delete cleanup job.",
+        "As a platform operator, I remove a cleanup rule I no longer need.",
         "",
         "## Notes",
         "- Requires permission `audit:manage`.",
         "- Route values: `id`.",
+        "- Platform operators only. Past runs stay in the run history.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)

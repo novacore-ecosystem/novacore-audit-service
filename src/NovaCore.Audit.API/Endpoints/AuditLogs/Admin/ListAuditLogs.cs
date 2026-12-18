@@ -10,10 +10,12 @@ public sealed class ListAuditLogsEndpoint : ICarterModule
         "# List Audit Logs API",
         "",
         "## User story",
-        "As a user with the right permission, I can list audit logs.",
+        "As an auditor, I search audit entries by tenant, service, entity, action, actor, correlation id and time range.",
         "",
         "## Notes",
         "- Requires permission `audit:view`.",
+        "- All filters are optional and combine with AND. `page` starts at 1, `pageSize` is 1 to 100 (default 20).",
+        "- `correlationId` links every entry written by one request across services.",
     ];
 
     public void AddRoutes(IEndpointRouteBuilder app)
