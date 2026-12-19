@@ -4,7 +4,14 @@ namespace NovaCore.Audit.UnitTests.Application;
 
 public sealed class CleanupScheduleTests
 {
-    private static readonly DateTime _now = new(2026, 1, 31, 12, 0, 0, DateTimeKind.Utc);
+    private static readonly DateTime _now = new(
+        2026,
+        1,
+        31,
+        12,
+        0,
+        0,
+        DateTimeKind.Utc);
 
     [Theory]
     [InlineData("0 3 * * *", true)]
@@ -19,9 +26,19 @@ public sealed class CleanupScheduleTests
     [Fact]
     public void NextRun_IsTheNextMatchingTime()
     {
-        var next = CleanupSchedule.NextRun("0 3 * * *", true, _now);
+        var next = CleanupSchedule.NextRun(
+            "0 3 * * *",
+            true,
+            _now);
 
-        next.ShouldBe(new DateTime(2026, 2, 1, 3, 0, 0, DateTimeKind.Utc));
+        next.ShouldBe(new DateTime(
+            2026,
+            2,
+            1,
+            3,
+            0,
+            0,
+            DateTimeKind.Utc));
     }
 
     [Theory]
@@ -31,6 +48,9 @@ public sealed class CleanupScheduleTests
         string? expression,
         bool enabled)
     {
-        CleanupSchedule.NextRun(expression, enabled, _now).ShouldBeNull();
+        CleanupSchedule.NextRun(
+            expression,
+            enabled,
+            _now).ShouldBeNull();
     }
 }

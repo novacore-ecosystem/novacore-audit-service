@@ -12,7 +12,7 @@ namespace NovaCore.Audit.Infrastructure.Cleanups;
 public static class CleanupExtensions
 {
     /// <summary>
-    /// Registers the cleanup settings and, unless turned off, the worker that runs the jobs.
+    /// Registers the cleanup settings and, unless turned off, the worker that runs the jobs
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -23,7 +23,9 @@ public static class CleanupExtensions
         IConfiguration configuration,
         IMongoDatabase database)
     {
-        var settings = configuration.GetSection(CleanupSettings.Section).Get<CleanupSettings>() ?? new();
+        var settings = configuration
+            .GetSection(CleanupSettings.Section)
+            .Get<CleanupSettings>() ?? new();
         services.AddSingleton(settings);
         if (!settings.Enabled) return services;
 
@@ -47,7 +49,7 @@ public static class CleanupExtensions
     }
 
     /// <summary>
-    /// Whether a run can make progress and always keeps something.
+    /// Whether a run can make progress and always keeps something
     /// </summary>
     /// <param name="settings">Settings</param>
     /// <returns>True when usable</returns>

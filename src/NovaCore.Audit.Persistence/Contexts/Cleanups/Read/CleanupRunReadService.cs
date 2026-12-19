@@ -1,8 +1,7 @@
-using NovaCore.Audit.Application.Abstractions.Persistence.Cleanups;
-
 namespace NovaCore.Audit.Persistence.Contexts.Cleanups.Read;
 
-public sealed class CleanupRunReadService(AuditMongoContext context) : ICleanupRunReadService
+public sealed class CleanupRunReadService(
+    AuditMongoContext context) : ICleanupRunReadService
 {
     public async Task<PaginatedResult<AuditCleanupRun>> SearchAsync(
         Guid? jobId,

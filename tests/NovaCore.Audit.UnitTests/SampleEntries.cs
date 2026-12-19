@@ -1,11 +1,9 @@
-using NovaCore.Audit.Domain.AuditLogs;
-
 namespace NovaCore.Audit.UnitTests;
 
 public static class SampleEntries
 {
     /// <summary>
-    /// Builds a stored entry with one change.
+    /// Builds a stored entry with one change
     /// </summary>
     /// <param name="actor">Actor id</param>
     /// <returns>The entry</returns>
@@ -20,7 +18,12 @@ public static class SampleEntries
             {
                 EntityType = "User",
                 EntityId = "1",
-                Changes = [new AuditLogChange { PropertyName = "Name", OldValue = "a", NewValue = "b" }],
+                Changes = [new AuditLogChange
+                {
+                    PropertyName = "Name",
+                    OldValue = "a",
+                    NewValue = "b",
+                }],
             },
         };
 }

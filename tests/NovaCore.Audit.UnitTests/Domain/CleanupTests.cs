@@ -1,6 +1,3 @@
-using MongoDB.Bson;
-
-using NovaCore.Audit.Domain.Cleanups;
 using NovaCore.Audit.Domain.Cleanups.Enums;
 using NovaCore.BuildingBlock.Mongo;
 
@@ -8,12 +5,23 @@ namespace NovaCore.Audit.UnitTests.Domain;
 
 public sealed class CleanupTests
 {
-    private static readonly DateTime _now = new(2026, 1, 31, 0, 0, 0, DateTimeKind.Utc);
+    private static readonly DateTime _now = new(
+        2026,
+        1,
+        31,
+        0,
+        0,
+        0,
+        DateTimeKind.Utc);
 
     [Fact]
     public void CutoffAt_GoesBackTheRetention()
     {
-        var job = new AuditCleanupJob { Name = "old", RetentionDays = 30 };
+        var job = new AuditCleanupJob
+        {
+            Name = "old",
+            RetentionDays = 30,
+        };
 
         job.CutoffAt(_now).ShouldBe(_now.AddDays(-30));
     }
@@ -43,7 +51,11 @@ public sealed class CleanupTests
     [Fact]
     public void IsDue_IsFalseForAJobWithoutSchedule()
     {
-        var job = new AuditCleanupJob { Name = "old", Enabled = true };
+        var job = new AuditCleanupJob
+        {
+            Name = "old",
+            Enabled = true,
+        };
 
         job.IsDue(_now).ShouldBeFalse();
     }
@@ -82,8 +94,41 @@ public sealed class CleanupTests
         var storedJob = job.ToBsonDocument();
         var storedRun = run.ToBsonDocument();
 
-        storedJob.Names.ShouldBe(["_id", "created_at", "updated_at", "name", "retention_days", "service", "tenant_id", "root_entity_type", "schedule", "enabled", "next_run_at", "run_requested_by", "last_run_at", "created_by", "updated_by"], ignoreOrder: true);
-        storedRun.Names.ShouldBe(["_id", "created_at", "updated_at", "job_id", "job_name", "trigger", "requested_by", "cutoff", "deleted_count", "status", "error", "finished_at"], ignoreOrder: true);
+        storedJob.Names.ShouldBe(
+            [
+                "_id",
+                "created_at",
+                "updated_at",
+                "name",
+                "retention_days",
+                "service",
+                "tenant_id",
+                "root_entity_type",
+                "schedule",
+                "enabled",
+                "next_run_at",
+                "run_requested_by",
+                "last_run_at",
+                "created_by",
+                "updated_by",
+            ],
+            ignoreOrder: true);
+        storedRun.Names.ShouldBe(
+            [
+                "_id",
+                "created_at",
+                "updated_at",
+                "job_id",
+                "job_name",
+                "trigger",
+                "requested_by",
+                "cutoff",
+                "deleted_count",
+                "status",
+                "error",
+                "finished_at",
+            ],
+            ignoreOrder: true);
         storedRun["status"].AsString.ShouldBe("Running");
     }
 }

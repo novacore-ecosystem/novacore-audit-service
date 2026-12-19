@@ -1,8 +1,5 @@
-using MongoDB.Bson;
 using MongoDB.Bson.Serialization;
-using MongoDB.Driver;
 
-using NovaCore.Audit.Domain.AuditLogs;
 using NovaCore.Audit.Persistence.Engine;
 
 namespace NovaCore.Audit.UnitTests.Persistence;
@@ -35,7 +32,9 @@ public sealed class AuditContextTests
     public void Indexes_CoverTheHistoryOfOneRecord()
     {
         var context = StorageFixture.Context();
-        var render = new RenderArgs<AuditLog>(context.AuditLogs.DocumentSerializer, context.AuditLogs.Settings.SerializerRegistry);
+        var render = new RenderArgs<AuditLog>(
+            context.AuditLogs.DocumentSerializer,
+            context.AuditLogs.Settings.SerializerRegistry);
 
         var indexes = AuditIndexes.AuditLogs()
             .Select(x => x.Keys.Render(render).ToJson())

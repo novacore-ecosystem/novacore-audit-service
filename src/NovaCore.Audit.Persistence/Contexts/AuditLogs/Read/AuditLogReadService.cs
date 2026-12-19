@@ -5,7 +5,8 @@ using NovaCore.Audit.Application.Features.AuditLogs.DTOs;
 
 namespace NovaCore.Audit.Persistence.Contexts.AuditLogs.Read;
 
-public sealed class AuditLogReadService(AuditMongoContext context) : IAuditLogReadService
+public sealed class AuditLogReadService(
+    AuditMongoContext context) : IAuditLogReadService
 {
     private const int _topRecordTypes = 20;
 
@@ -68,11 +69,20 @@ public sealed class AuditLogReadService(AuditMongoContext context) : IAuditLogRe
         Guid? tenantId,
         CancellationToken ct = default)
     {
-        var filter = new AuditLogFilter { TenantId = tenantId };
+        var filter = new AuditLogFilter
+        {
+            TenantId = tenantId,
+        };
         var query = AuditLogFilters.From(filter);
 
-        var services = await DistinctAsync(x => x.Service!, query, ct);
-        var rootEntityTypes = await DistinctAsync(x => x.RootEntityType, query, ct);
+        var services = await DistinctAsync(
+            x => x.Service!,
+            query,
+            ct);
+        var rootEntityTypes = await DistinctAsync(
+            x => x.RootEntityType,
+            query,
+            ct);
 
         return new AuditLogFacetsDto(services, rootEntityTypes);
     }
@@ -83,7 +93,9 @@ public sealed class AuditLogReadService(AuditMongoContext context) : IAuditLogRe
     {
         var query = AuditLogFilters.From(filter);
 
-        var total = await context.AuditLogs.CountDocumentsAsync(query, cancellationToken: ct);
+        var total = await context.AuditLogs.CountDocumentsAsync(
+            query,
+            cancellationToken: ct);
         var byAction = await ByActionQuery(query).ToListAsync(ct);
         var byService = await ByServiceQuery(query).ToListAsync(ct);
         var byType = await ByRecordTypeQuery(query).ToListAsync(ct);
@@ -111,9 +123,12 @@ public sealed class AuditLogReadService(AuditMongoContext context) : IAuditLogRe
             days);
     }
 
-    public async Task<AuditStorageDto> GetStorageAsync(CancellationToken ct = default)
+    public async Task<AuditStorageDto> GetStorageAsync(
+        CancellationToken ct = default)
     {
-        var stages = new[] { new BsonDocument("$collStats", new BsonDocument("storageStats", new BsonDocument())) };
+        var stages = new[] { new BsonDocument(
+            "$collStats",
+            new BsonDocument("storageStats", new BsonDocument())) };
         var pipeline = PipelineDefinition<AuditLog, BsonDocument>.Create(stages);
         var shards = await context.AuditLogs
             .Aggregate(pipeline, cancellationToken: ct)
@@ -143,11 +158,12 @@ public sealed class AuditLogReadService(AuditMongoContext context) : IAuditLogRe
     }
 
     /// <summary>
-    /// Builds the list query, which leaves the change trees in the database.
+    /// Builds the list query, which leaves the change trees in the database
     /// </summary>
     /// <param name="query">Filter</param>
     /// <returns>The query, newest first</returns>
-    internal IFindFluent<AuditLog, AuditLogListItemDto> ListQuery(FilterDefinition<AuditLog> query)
+    internal IFindFluent<AuditLog, AuditLogListItemDto> ListQuery(
+        FilterDefinition<AuditLog> query)
         => context.AuditLogs
             .Find(query)
             .SortByDescending(x => x.OccurredAt)
@@ -167,53 +183,81 @@ public sealed class AuditLogReadService(AuditMongoContext context) : IAuditLogRe
             });
 
     /// <summary>
-    /// Builds the count per action.
+    /// Builds the count per action
     /// </summary>
     /// <param name="query">Filter</param>
     /// <returns>The query</returns>
-    internal IAggregateFluent<Bucket<AuditAction>> ByActionQuery(FilterDefinition<AuditLog> query)
+    internal IAggregateFluent<Bucket<AuditAction>> ByActionQuery(
+        FilterDefinition<AuditLog> query)
         => context.AuditLogs
             .Aggregate()
             .Match(query)
-            .Group(x => x.RootAction, x => new Bucket<AuditAction> { Key = x.Key, Count = x.LongCount() });
+            .Group(
+                x => x.RootAction,
+                x => new Bucket<AuditAction>
+                {
+                    Key = x.Key,
+                    Count = x.LongCount(),
+                });
 
     /// <summary>
-    /// Builds the count per service.
+    /// Builds the count per service
     /// </summary>
     /// <param name="query">Filter</param>
     /// <returns>The query</returns>
-    internal IAggregateFluent<Bucket<string?>> ByServiceQuery(FilterDefinition<AuditLog> query)
+    internal IAggregateFluent<Bucket<string?>> ByServiceQuery(
+        FilterDefinition<AuditLog> query)
         => context.AuditLogs
             .Aggregate()
             .Match(query)
-            .Group(x => x.Service, x => new Bucket<string?> { Key = x.Key, Count = x.LongCount() });
+            .Group(
+                x => x.Service,
+                x => new Bucket<string?>
+                {
+                    Key = x.Key,
+                    Count = x.LongCount(),
+                });
 
     /// <summary>
-    /// Builds the count of the most changed record types.
+    /// Builds the count of the most changed record types
     /// </summary>
     /// <param name="query">Filter</param>
     /// <returns>The query</returns>
-    internal IAggregateFluent<Bucket<string>> ByRecordTypeQuery(FilterDefinition<AuditLog> query)
+    internal IAggregateFluent<Bucket<string>> ByRecordTypeQuery(
+        FilterDefinition<AuditLog> query)
         => context.AuditLogs
             .Aggregate()
             .Match(query)
-            .Group(x => x.RootEntityType, x => new Bucket<string> { Key = x.Key, Count = x.LongCount() })
+            .Group(
+                x => x.RootEntityType,
+                x => new Bucket<string>
+                {
+                    Key = x.Key,
+                    Count = x.LongCount(),
+                })
             .SortByDescending(x => x.Count)
             .Limit(_topRecordTypes);
 
     /// <summary>
-    /// Builds the count per day.
+    /// Builds the count per day
     /// </summary>
     /// <param name="query">Filter</param>
     /// <returns>The query</returns>
-    internal IAggregateFluent<Bucket<DateTime>> ByDayQuery(FilterDefinition<AuditLog> query)
+    internal IAggregateFluent<Bucket<DateTime>> ByDayQuery(
+        FilterDefinition<AuditLog> query)
         => context.AuditLogs
             .Aggregate()
             .Match(query)
-            .Group(x => x.OccurredAt.Date, x => new Bucket<DateTime> { Key = x.Key, Count = x.LongCount() });
+            .Group(
+                x => x.OccurredAt.Date,
+                x => new Bucket<DateTime>
+                {
+                    Key = x.Key,
+                    Count = x.LongCount(),
+                });
 
     /// <summary>
-    /// Lists the values a field takes, without empty ones.
+    /// Lists the values a field takes, without empty ones
     /// </summary>
     /// <param name="field">Field</param>
     /// <param name="query">Filter</param>
@@ -223,14 +267,17 @@ public sealed class AuditLogReadService(AuditMongoContext context) : IAuditLogRe
         FilterDefinition<AuditLog> query,
         CancellationToken ct)
     {
-        var cursor = await context.AuditLogs.DistinctAsync(field, query, cancellationToken: ct);
+        var cursor = await context.AuditLogs.DistinctAsync(
+            field,
+            query,
+            cancellationToken: ct);
         var values = await cursor.ToListAsync(ct);
 
         return [.. values.Where(x => !string.IsNullOrEmpty(x)).Order()];
     }
 
     /// <summary>
-    /// Adds up one number over the shards.
+    /// Adds up one number over the shards
     /// </summary>
     /// <param name="statistics">Storage statistics</param>
     /// <param name="name">Field name</param>
@@ -241,13 +288,13 @@ public sealed class AuditLogReadService(AuditMongoContext context) : IAuditLogRe
         => statistics.Sum(x => x.GetValue(name, 0).ToInt64());
 
     /// <summary>
-    /// One group of a count.
+    /// One group of a count
     /// </summary>
     internal sealed class Bucket<TKey>
     {
-        /// <summary>Value the group shares.</summary>
+        /// <summary>Value the group shares</summary>
         public TKey Key { get; set; } = default!;
-        /// <summary>Entries in the group.</summary>
+        /// <summary>Entries in the group</summary>
         public long Count { get; set; }
     }
 }

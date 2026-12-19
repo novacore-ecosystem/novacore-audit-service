@@ -1,8 +1,3 @@
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-
-using NovaCore.Audit.Application.Abstractions.Persistence.AuditLogs;
-using NovaCore.Audit.Application.Abstractions.Persistence.Cleanups;
 using NovaCore.Audit.Persistence;
 
 namespace NovaCore.Audit.UnitTests.Persistence;
@@ -12,7 +7,10 @@ public sealed class PersistenceRegistrationTests
     [Fact]
     public async Task EveryStoreResolves()
     {
-        var settings = new Dictionary<string, string?> { ["ConnectionStrings:MongoDB"] = "mongodb://localhost:27017" };
+        var settings = new Dictionary<string, string?>
+        {
+            ["ConnectionStrings:MongoDB"] = "mongodb://localhost:27017",
+        };
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection(settings)
             .Build();

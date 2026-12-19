@@ -1,6 +1,5 @@
 using NovaCore.Audit.Application.Abstractions.Persistence.AuditLogs;
 using NovaCore.Audit.Application.Abstractions.Services;
-using NovaCore.Audit.Application.Abstractions.Tenancy;
 using NovaCore.Audit.Application.Features.AuditLogs.Common;
 using NovaCore.Audit.Application.Features.AuditLogs.DTOs;
 

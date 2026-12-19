@@ -1,8 +1,6 @@
 using NovaCore.Audit.Application.Abstractions.Persistence.Cleanups;
-using NovaCore.Audit.Application.Abstractions.Tenancy;
 using NovaCore.Audit.Application.Common;
 using NovaCore.Audit.Application.Features.Cleanups.Common;
-using NovaCore.Audit.Domain.Cleanups;
 using NovaCore.BuildingBlock.Application.Abstractions.Services;
 
 namespace NovaCore.Audit.Application.Features.Cleanups.Commands.CreateCleanupJob;
@@ -34,7 +32,10 @@ public sealed class CreateCleanupJobHandler(
             RootEntityType = CleanupText.Optional(rule.RootEntityType),
             Schedule = schedule,
             Enabled = request.Enabled,
-            NextRunAt = CleanupSchedule.NextRun(schedule, request.Enabled, now),
+            NextRunAt = CleanupSchedule.NextRun(
+                schedule,
+                request.Enabled,
+                now),
             CreatedBy = operatorId,
             UpdatedBy = operatorId,
         };

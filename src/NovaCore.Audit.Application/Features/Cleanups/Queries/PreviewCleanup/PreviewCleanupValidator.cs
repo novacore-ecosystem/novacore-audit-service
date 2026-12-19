@@ -6,6 +6,7 @@ public sealed class PreviewCleanupValidator : AbstractValidator<PreviewCleanupQu
 {
     public PreviewCleanupValidator(CleanupSettings settings)
     {
-        RuleFor(x => x.RetentionDays).GreaterThanOrEqualTo(settings.MinimumRetentionDays);
+        RuleFor(x => x.RetentionDays)
+            .GreaterThanOrEqualTo(settings.MinimumRetentionDays);
     }
 }

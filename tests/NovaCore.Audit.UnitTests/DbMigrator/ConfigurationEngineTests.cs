@@ -1,6 +1,3 @@
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-
 using NovaCore.Audit.DbMigrator.Hosting;
 using NovaCore.Audit.Persistence.Engine;
 using NovaCore.BuildingBlock.Messaging.Outbox.Publishing;
@@ -21,10 +18,15 @@ public sealed class ConfigurationEngineTests
             .AddInMemoryCollection(settings)
             .Build();
 
-        await using var provider = ConfigurationEngine.BuildServices(configuration).BuildServiceProvider();
+        await using var provider = ConfigurationEngine.BuildServices(configuration)
+            .BuildServiceProvider();
         await using var scope = provider.CreateAsyncScope();
 
-        scope.ServiceProvider.GetRequiredService<AuditMongoContext>().ShouldNotBeNull();
-        scope.ServiceProvider.GetRequiredService<IEventOutbox>().ShouldNotBeNull();
+        scope.ServiceProvider
+            .GetRequiredService<AuditMongoContext>()
+            .ShouldNotBeNull();
+        scope.ServiceProvider
+            .GetRequiredService<IEventOutbox>()
+            .ShouldNotBeNull();
     }
 }

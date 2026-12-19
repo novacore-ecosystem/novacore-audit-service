@@ -30,3 +30,6 @@ Nothing is deleted until an operator creates a job. A job keeps entries for its 
 ## Deploy
 
 See [deploy/k8s/README.md](deploy/k8s/README.md).
+
+## Tasks
+Open and done work is tracked in `Tasks/README.md`.

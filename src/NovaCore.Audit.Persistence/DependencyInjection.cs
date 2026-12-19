@@ -5,7 +5,6 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using NovaCore.BuildingBlock.Persistence.Mongo.DependencyInjection;
 
 using NovaCore.Audit.Application.Abstractions.Persistence.AuditLogs;
-using NovaCore.Audit.Application.Abstractions.Persistence.Cleanups;
 using NovaCore.Audit.Persistence.Contexts.AuditLogs.Read;
 using NovaCore.Audit.Persistence.Contexts.AuditLogs.Write;
 using NovaCore.Audit.Persistence.Contexts.Cleanups.Read;
@@ -18,7 +17,7 @@ public static class DependencyInjection
     private const string _defaultDatabase = "nova_core";
 
     /// <summary>
-    /// Registers the Mongo storage of the service.
+    /// Registers the Mongo storage of the service
     /// </summary>
     /// <param name="services">Service collection</param>
     /// <param name="configuration">Configuration</param>
@@ -31,7 +30,9 @@ public static class DependencyInjection
             ?? throw new InvalidOperationException("ConnectionStrings:MongoDB is not configured.");
         var database = configuration["Mongo:Database"] ?? _defaultDatabase;
 
-        services.AddPersistenceMongoContext<AuditMongoContext>(connectionString, database);
+        services.AddPersistenceMongoContext<AuditMongoContext>(
+            connectionString,
+            database);
         services.TryAddSingleton(TimeProvider.System);
 
         services.AddScoped<IAuditLogReadService, AuditLogReadService>();

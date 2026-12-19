@@ -6,14 +6,17 @@ using NovaCore.Audit.Application.Abstractions.Tenancy;
 namespace NovaCore.Audit.API.Security;
 
 /// <summary>
-/// Takes the tenant of the caller from the access token; a token without one is a platform operator.
+/// Takes the tenant of the caller from the access token; a token without one is a platform operator
 /// </summary>
-public sealed class ClaimsTenantContext(IHttpContextAccessor httpContextAccessor) : ITenantContext
+public sealed class ClaimsTenantContext(
+    IHttpContextAccessor httpContextAccessor) : ITenantContext
 {
-    public Guid? TenantId => Read(httpContextAccessor.HttpContext?.User.FindFirst(AppClaimTypes.TenantId)?.Value);
+    public Guid? TenantId => Read(
+        httpContextAccessor.HttpContext?.User.FindFirst(
+            AppClaimTypes.TenantId)?.Value);
 
     /// <summary>
-    /// Reads the claim; an unreadable one must not widen what the caller sees.
+    /// Reads the claim; an unreadable one must not widen what the caller sees
     /// </summary>
     /// <param name="claim">Claim value</param>
     /// <returns>The tenant, or null when the token has none</returns>

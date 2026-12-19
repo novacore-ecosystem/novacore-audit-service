@@ -1,10 +1,9 @@
 global using FluentValidation;
-
 global using MediatR;
-
-global using NovaCore.BuildingBlock.Application.Abstractions.Common;
+global using NovaCore.Audit.Application.Abstractions.Tenancy;
+global using NovaCore.Audit.Domain.AuditLogs;
+global using NovaCore.Audit.Domain.Cleanups;
 global using NovaCore.BuildingBlock.Application.Abstractions.CQRS;
+global using NovaCore.BuildingBlock.Application.Abstractions.Common;
 global using NovaCore.BuildingBlock.Application.Exceptions;
 global using NovaCore.BuildingBlock.Messaging.Audit;
-
-global using NovaCore.Audit.Domain.AuditLogs;

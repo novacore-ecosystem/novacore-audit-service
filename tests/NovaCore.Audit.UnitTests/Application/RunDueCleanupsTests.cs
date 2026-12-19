@@ -1,8 +1,5 @@
-using NovaCore.Audit.Application.Abstractions.Persistence.AuditLogs;
-using NovaCore.Audit.Application.Abstractions.Persistence.Cleanups;
 using NovaCore.Audit.Application.Features.Cleanups.Commands.RunDueCleanups;
 using NovaCore.Audit.Application.Features.Cleanups.Common;
-using NovaCore.Audit.Domain.Cleanups;
 using NovaCore.Audit.Domain.Cleanups.Enums;
 
 namespace NovaCore.Audit.UnitTests.Application;
@@ -13,7 +10,11 @@ public sealed class RunDueCleanupsTests
     private readonly ICleanupJobWriteService _jobWriteService = Substitute.For<ICleanupJobWriteService>();
     private readonly ICleanupRunWriteService _runWriteService = Substitute.For<ICleanupRunWriteService>();
     private readonly IAuditLogPurgeService _purgeService = Substitute.For<IAuditLogPurgeService>();
-    private readonly CleanupSettings _settings = new() { BatchSize = 10, MaxDeletesPerRun = 20 };
+    private readonly CleanupSettings _settings = new()
+    {
+        BatchSize = 10,
+        MaxDeletesPerRun = 20,
+    };
 
     [Fact]
     public async Task Handle_DeletesInBatchesAndSchedulesTheNextRun()
@@ -30,7 +31,14 @@ public sealed class RunDueCleanupsTests
         await _jobWriteService.Received().CompleteRunAsync(
             job.Id,
             CleanupFixture.Now.UtcDateTime,
-            new DateTime(2026, 2, 1, 3, 0, 0, DateTimeKind.Utc),
+            new DateTime(
+                2026,
+                2,
+                1,
+                3,
+                0,
+                0,
+                DateTimeKind.Utc),
             Arg.Any<CancellationToken>());
     }
 
@@ -43,21 +51,33 @@ public sealed class RunDueCleanupsTests
         var run = await HandleAsync();
 
         run!.DeletedCount.ShouldBe(20);
-        await _jobWriteService.DidNotReceiveWithAnyArgs().CompleteRunAsync(default, default, default);
+        await _jobWriteService
+            .DidNotReceiveWithAnyArgs()
+            .CompleteRunAsync(default, default, default);
     }
 
     [Fact]
     public async Task Handle_RecordsAFailedRunAndWaitsForTheSchedule()
     {
         var job = GivenDueJob(retentionDays: 90);
-        _purgeService.DeleteBatchAsync(Arg.Any<AuditPurgeCriteria>(), Arg.Any<int>(), Arg.Any<CancellationToken>())
+        _purgeService
+            .DeleteBatchAsync(
+                Arg.Any<AuditPurgeCriteria>(),
+                Arg.Any<int>(),
+                Arg.Any<CancellationToken>())
             .Returns<int>(_ => throw new InvalidOperationException("store is down"));
 
         var run = await HandleAsync();
 
         run!.Status.ShouldBe(CleanupRunStatus.Failed);
         run.Error.ShouldBe("store is down");
-        await _jobWriteService.Received().CompleteRunAsync(job.Id, Arg.Any<DateTime>(), Arg.Any<DateTime?>(), Arg.Any<CancellationToken>());
+        await _jobWriteService
+            .Received()
+            .CompleteRunAsync(
+                job.Id,
+                Arg.Any<DateTime>(),
+                Arg.Any<DateTime?>(),
+                Arg.Any<CancellationToken>());
     }
 
     [Fact]
@@ -74,17 +94,26 @@ public sealed class RunDueCleanupsTests
     [Fact]
     public async Task Handle_LeavesJobsThatAreNotDue()
     {
-        _jobReadService.ListAsync(Arg.Any<CancellationToken>())
-            .Returns([new AuditCleanupJob { Name = "old", Enabled = false }]);
+        _jobReadService
+            .ListAsync(Arg.Any<CancellationToken>())
+            .Returns([new AuditCleanupJob
+            {
+                Name = "old",
+                Enabled = false,
+            }]);
 
         var run = await HandleAsync();
 
         run.ShouldBeNull();
-        await _runWriteService.Received().FailInterruptedAsync(CleanupFixture.Now.UtcDateTime, Arg.Any<CancellationToken>());
+        await _runWriteService
+            .Received()
+            .FailInterruptedAsync(
+                CleanupFixture.Now.UtcDateTime,
+                Arg.Any<CancellationToken>());
     }
 
     /// <summary>
-    /// Makes one requested job available.
+    /// Makes one requested job available
     /// </summary>
     /// <param name="retentionDays">Retention of the job</param>
     /// <returns>The job</returns>
@@ -93,14 +122,15 @@ public sealed class RunDueCleanupsTests
         var job = CleanupFixture.GivenJob(_jobReadService, "0 3 * * *");
         job.RetentionDays = retentionDays;
         job.RunRequestedBy = "a";
-        _jobReadService.ListAsync(Arg.Any<CancellationToken>())
+        _jobReadService
+            .ListAsync(Arg.Any<CancellationToken>())
             .Returns([job]);
 
         return job;
     }
 
     /// <summary>
-    /// Sets how much each delete call removes.
+    /// Sets how much each delete call removes
     /// </summary>
     /// <param name="first">First batch</param>
     /// <param name="rest">Later batches</param>
@@ -108,18 +138,24 @@ public sealed class RunDueCleanupsTests
         int first,
         params int[] rest)
     {
-        _purgeService.DeleteBatchAsync(Arg.Any<AuditPurgeCriteria>(), Arg.Any<int>(), Arg.Any<CancellationToken>())
+        _purgeService
+            .DeleteBatchAsync(
+                Arg.Any<AuditPurgeCriteria>(),
+                Arg.Any<int>(),
+                Arg.Any<CancellationToken>())
             .Returns(first, rest);
     }
 
     /// <summary>
-    /// Runs the command.
+    /// Runs the command
     /// </summary>
     /// <returns>The recorded run, or null when none started</returns>
     private async Task<AuditCleanupRun?> HandleAsync()
     {
         AuditCleanupRun? run = null;
-        await _runWriteService.AddAsync(Arg.Do<AuditCleanupRun>(x => run = x), Arg.Any<CancellationToken>());
+        await _runWriteService.AddAsync(
+            Arg.Do<AuditCleanupRun>(x => run = x),
+            Arg.Any<CancellationToken>());
         var handler = new RunDueCleanupsHandler(
             _jobReadService,
             _jobWriteService,

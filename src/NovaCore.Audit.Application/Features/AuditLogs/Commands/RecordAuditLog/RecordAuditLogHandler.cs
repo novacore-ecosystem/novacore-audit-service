@@ -32,7 +32,7 @@ public sealed class RecordAuditLogHandler(
     }
 
     /// <summary>
-    /// Copies a node of the event with everything below it.
+    /// Copies a node of the event with everything below it
     /// </summary>
     /// <param name="node">Node of the event</param>
     /// <returns>The stored node</returns>
@@ -50,7 +50,7 @@ public sealed class RecordAuditLogHandler(
         };
 
     /// <summary>
-    /// Copies one changed value.
+    /// Copies one changed value
     /// </summary>
     /// <param name="change">Change of the event</param>
     /// <returns>The stored change</returns>
@@ -63,7 +63,7 @@ public sealed class RecordAuditLogHandler(
         };
 
     /// <summary>
-    /// Copies the request details.
+    /// Copies the request details
     /// </summary>
     /// <param name="metadata">Metadata of the event</param>
     /// <returns>The stored details, or null when the event has none</returns>

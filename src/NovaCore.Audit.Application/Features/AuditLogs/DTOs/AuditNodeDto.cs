@@ -11,7 +11,7 @@ public sealed record AuditNodeDto(
     IReadOnlyList<AuditNodeDto> Children)
 {
     /// <summary>
-    /// Copies a stored node with everything below it.
+    /// Copies a stored node with everything below it
     /// </summary>
     /// <param name="node">Stored node</param>
     /// <returns>The DTO</returns>

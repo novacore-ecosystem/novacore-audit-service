@@ -1,8 +1,6 @@
 using NovaCore.Audit.Application.Abstractions.Persistence.Cleanups;
-using NovaCore.Audit.Application.Abstractions.Tenancy;
 using NovaCore.Audit.Application.Common;
 using NovaCore.Audit.Application.Features.Cleanups.Common;
-using NovaCore.Audit.Domain.Cleanups;
 using NovaCore.BuildingBlock.Application.Abstractions.Services;
 
 namespace NovaCore.Audit.Application.Features.Cleanups.Commands.SetCleanupJobEnabled;
@@ -24,7 +22,10 @@ public sealed class SetCleanupJobEnabledHandler(
             ?? throw new NotFoundException(nameof(AuditCleanupJob), request.Id);
 
         var now = timeProvider.GetUtcNow().UtcDateTime;
-        var nextRunAt = CleanupSchedule.NextRun(job.Schedule, request.Enabled, now);
+        var nextRunAt = CleanupSchedule.NextRun(
+            job.Schedule,
+            request.Enabled,
+            now);
         var operatorId = currentUser.GetUserId()?.ToString();
 
         await writeService.SetEnabledAsync(

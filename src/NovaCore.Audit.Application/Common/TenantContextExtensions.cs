@@ -1,11 +1,9 @@
-using NovaCore.Audit.Application.Abstractions.Tenancy;
-
 namespace NovaCore.Audit.Application.Common;
 
 public static class TenantContextExtensions
 {
     /// <summary>
-    /// Refuses a caller that belongs to a tenant.
+    /// Refuses a caller that belongs to a tenant
     /// </summary>
     /// <param name="tenantContext">Tenant of the caller</param>
     public static void EnsurePlatformOperator(this ITenantContext tenantContext)

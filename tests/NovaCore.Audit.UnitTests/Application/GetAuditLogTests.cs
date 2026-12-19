@@ -1,9 +1,5 @@
-using NovaCore.Audit.Application.Abstractions.Persistence.AuditLogs;
 using NovaCore.Audit.Application.Abstractions.Services;
-using NovaCore.Audit.Application.Abstractions.Tenancy;
 using NovaCore.Audit.Application.Features.AuditLogs.Queries.GetAuditLog;
-using NovaCore.Audit.Domain.AuditLogs;
-using NovaCore.BuildingBlock.Application.Exceptions;
 
 namespace NovaCore.Audit.UnitTests.Application;
 
@@ -17,10 +13,20 @@ public sealed class GetAuditLogTests
     public async Task Handle_ReturnsTheTreeWithTheActorName()
     {
         var entry = SampleEntries.Create(actor: "a");
-        _readService.FindAsync(entry.Id, null, Arg.Any<CancellationToken>())
+        _readService
+            .FindAsync(
+                entry.Id,
+                null,
+                Arg.Any<CancellationToken>())
             .Returns(entry);
-        _actorDirectory.GetNamesAsync(Arg.Any<IReadOnlyCollection<string>>(), Arg.Any<CancellationToken>())
-            .Returns(new Dictionary<string, string> { ["a"] = "Ann" });
+        _actorDirectory
+            .GetNamesAsync(
+                Arg.Any<IReadOnlyCollection<string>>(),
+                Arg.Any<CancellationToken>())
+            .Returns(new Dictionary<string, string>
+            {
+                ["a"] = "Ann",
+            });
 
         var result = await HandleAsync(entry.Id);
 
@@ -34,21 +40,34 @@ public sealed class GetAuditLogTests
         var tenantId = Guid.NewGuid();
         var id = Guid.NewGuid();
         _tenantContext.TenantId.Returns(tenantId);
-        _readService.FindAsync(id, tenantId, Arg.Any<CancellationToken>())
+        _readService
+            .FindAsync(
+                id,
+                tenantId,
+                Arg.Any<CancellationToken>())
             .Returns((AuditLog?)null);
 
         await Should.ThrowAsync<NotFoundException>(() => HandleAsync(id));
-        await _readService.Received().FindAsync(id, tenantId, Arg.Any<CancellationToken>());
+        await _readService
+            .Received()
+            .FindAsync(
+                id,
+                tenantId,
+                Arg.Any<CancellationToken>());
     }
 
     /// <summary>
-    /// Runs the query.
+    /// Runs the query
     /// </summary>
     /// <param name="id">Entry id</param>
     /// <returns>The entry</returns>
-    private Task<NovaCore.Audit.Application.Features.AuditLogs.DTOs.AuditLogDto> HandleAsync(Guid id)
+    private Task<NovaCore.Audit.Application.Features.AuditLogs.DTOs.AuditLogDto> HandleAsync(
+        Guid id)
     {
-        var handler = new GetAuditLogHandler(_readService, _actorDirectory, _tenantContext);
+        var handler = new GetAuditLogHandler(
+            _readService,
+            _actorDirectory,
+            _tenantContext);
 
         return handler.Handle(new GetAuditLogQuery(id));
     }

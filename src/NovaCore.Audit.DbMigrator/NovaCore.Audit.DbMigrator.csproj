@@ -15,7 +15,6 @@
     <PackageReference Include="NovaCore.BuildingBlock.Messaging.Mongo" />
     <PackageReference Include="NovaCore.BuildingBlock.Messaging.Kafka" />
     <PackageReference Include="NovaCore.BuildingBlock.Contract" />
-    <PackageReference Include="NovaCore.BuildingBlock.Vault" />
   </ItemGroup>
 
 

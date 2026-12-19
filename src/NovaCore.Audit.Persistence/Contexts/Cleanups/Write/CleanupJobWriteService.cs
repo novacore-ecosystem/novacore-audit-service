@@ -1,5 +1,3 @@
-using NovaCore.Audit.Application.Abstractions.Persistence.Cleanups;
-
 namespace NovaCore.Audit.Persistence.Contexts.Cleanups.Write;
 
 public sealed class CleanupJobWriteService(
@@ -78,7 +76,7 @@ public sealed class CleanupJobWriteService(
     }
 
     /// <summary>
-    /// Applies a change to one job and stamps the update time.
+    /// Applies a change to one job and stamps the update time
     /// </summary>
     /// <param name="id">Job id</param>
     /// <param name="update">Change</param>
@@ -89,6 +87,9 @@ public sealed class CleanupJobWriteService(
     {
         var stamped = update.Touch(timeProvider.GetUtcNow().UtcDateTime);
 
-        await context.CleanupJobs.UpdateOneAsync(x => x.Id == id, stamped, cancellationToken: ct);
+        await context.CleanupJobs.UpdateOneAsync(
+            x => x.Id == id,
+            stamped,
+            cancellationToken: ct);
     }
 }

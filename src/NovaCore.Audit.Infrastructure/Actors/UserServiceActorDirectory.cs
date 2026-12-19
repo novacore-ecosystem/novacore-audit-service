@@ -9,7 +9,7 @@ using NovaCore.Audit.Application.Abstractions.Services;
 namespace NovaCore.Audit.Infrastructure.Actors;
 
 /// <summary>
-/// Asks the user service for actor names; an unreachable service only costs the names.
+/// Asks the user service for actor names; an unreachable service only costs the names
 /// </summary>
 public sealed class UserServiceActorDirectory(
     UserGrpcService.UserGrpcServiceClient client,
@@ -35,7 +35,11 @@ public sealed class UserServiceActorDirectory(
         try
         {
             var deadline = DateTime.UtcNow + _timeout;
-            var response = await client.GetUsersAsync(request, headers, deadline, ct);
+            var response = await client.GetUsersAsync(
+                request,
+                headers,
+                deadline,
+                ct);
 
             var found = response.Items
                 .Where(x => x.Found);
@@ -44,16 +48,19 @@ public sealed class UserServiceActorDirectory(
         }
         catch (RpcException error)
         {
-            logger.Warning("Actor names could not be looked up: {Status}", error.StatusCode);
+            logger.Warning(
+                "Actor names could not be looked up: {Status}",
+                error.StatusCode);
         }
 
         return names;
     }
 
     /// <summary>
-    /// Whether the actor can be a user; system actors have other ids.
+    /// Whether the actor can be a user; system actors have other ids
     /// </summary>
     /// <param name="actorId">Actor id</param>
     /// <returns>True for a guid</returns>
-    private static bool IsUserId(string actorId) => Guid.TryParse(actorId, out _);
+    private static bool IsUserId(
+        string actorId) => Guid.TryParse(actorId, out _);
 }

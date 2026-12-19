@@ -1,7 +1,5 @@
 using NovaCore.Audit.Application.Abstractions.Persistence.Cleanups;
-using NovaCore.Audit.Application.Abstractions.Tenancy;
 using NovaCore.Audit.Application.Common;
-using NovaCore.Audit.Domain.Cleanups;
 
 namespace NovaCore.Audit.Application.Features.Cleanups.Commands.DeleteCleanupJob;
 

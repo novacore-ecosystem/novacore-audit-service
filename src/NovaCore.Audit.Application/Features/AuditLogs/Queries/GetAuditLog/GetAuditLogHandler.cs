@@ -1,6 +1,5 @@
 using NovaCore.Audit.Application.Abstractions.Persistence.AuditLogs;
 using NovaCore.Audit.Application.Abstractions.Services;
-using NovaCore.Audit.Application.Abstractions.Tenancy;
 using NovaCore.Audit.Application.Features.AuditLogs.Common;
 using NovaCore.Audit.Application.Features.AuditLogs.DTOs;
 
@@ -15,7 +14,10 @@ public sealed class GetAuditLogHandler(
         GetAuditLogQuery request,
         CancellationToken ct = default)
     {
-        var entry = await readService.FindAsync(request.Id, tenantContext.TenantId, ct)
+        var entry = await readService.FindAsync(
+            request.Id,
+            tenantContext.TenantId,
+            ct)
             ?? throw new NotFoundException(nameof(AuditLog), request.Id);
 
         var actorIds = ActorNames.DistinctOf([entry.Actor]);

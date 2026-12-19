@@ -1,12 +1,24 @@
 using NovaCore.Audit.Application.Features.Cleanups.Commands.DeleteCleanupJob;
 
-namespace NovaCore.Audit.API.Endpoints.Cleanups;
+namespace NovaCore.Audit.API.Endpoints.Cleanups.Admin;
 
 public sealed class DeleteCleanupJobEndpoint : ICarterModule
 {
+    private readonly string[] API_DESC = [
+        "# Delete Cleanup Job API",
+        "",
+        "## User story",
+        "As a platform operator, I remove a cleanup rule I no longer need.",
+        "",
+        "## Notes",
+        "- Requires permission `audit:manage`.",
+        "- Route values: `id`.",
+        "- Platform operators only. Past runs stay in the run history.",
+    ];
+
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        app.MapDelete("/cleanup-jobs/{id:guid}", async (
+        app.MapDelete("/admin/cleanup-jobs/{id:guid}", async (
             [FromRoute] Guid id,
             [FromServices] ISender sender,
             CancellationToken ct = default) =>
@@ -15,10 +27,11 @@ public sealed class DeleteCleanupJobEndpoint : ICarterModule
             await sender.Send(command, ct);
             return ApiResponse<Guid>.Ok(id);
         })
-        .WithTags("Cleanups")
+        .WithTags("Cleanups (Admin)")
         .RequirePermissions(AuditPermissions.AuditLog.Manage)
         .WithSummary("Audit_DeleteCleanupJob")
         .WithDisplayName("Delete Cleanup Job API")
+        .WithDescription(API_DESC.JoinToString("\n"))
         .Produces<ApiResponse<Guid>>();
     }
 }

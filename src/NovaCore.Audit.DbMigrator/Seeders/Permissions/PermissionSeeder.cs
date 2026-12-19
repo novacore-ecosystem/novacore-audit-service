@@ -8,7 +8,7 @@ using NovaCore.Audit.DbMigrator.Seeders.Permissions.Processors.PublishPermission
 namespace NovaCore.Audit.DbMigrator.Seeders.Permissions;
 
 /// <summary>
-/// Publishes the permissions of this service to the service that owns the catalog.
+/// Publishes the permissions of this service to the service that owns the catalog
 /// </summary>
 public sealed class PermissionSeeder(
     IEventOutbox outbox,
@@ -21,7 +21,9 @@ public sealed class PermissionSeeder(
         CancellationToken ct)
     {
         await RunProcessorAsync(
-            new PublishPermissionCatalogProcessor(outbox, loggerFactory.CreateLogger<PublishPermissionCatalogProcessor>()),
+            new PublishPermissionCatalogProcessor(
+                outbox,
+                loggerFactory.CreateLogger<PublishPermissionCatalogProcessor>()),
             ct);
     }
 }

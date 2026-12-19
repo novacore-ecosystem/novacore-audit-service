@@ -5,7 +5,7 @@ namespace NovaCore.Audit.Application.Features.Cleanups.Common;
 public static class CleanupSchedule
 {
     /// <summary>
-    /// Whether the text is a cron expression of five fields.
+    /// Whether the text is a cron expression of five fields
     /// </summary>
     /// <param name="expression">Cron expression</param>
     /// <returns>True when it parses</returns>
@@ -13,7 +13,7 @@ public static class CleanupSchedule
         => CronExpression.TryParse(expression, out _);
 
     /// <summary>
-    /// Finds the next time a job is scheduled for.
+    /// Finds the next time a job is scheduled for
     /// </summary>
     /// <param name="expression">Cron expression in UTC</param>
     /// <param name="enabled">Whether the schedule is active</param>
