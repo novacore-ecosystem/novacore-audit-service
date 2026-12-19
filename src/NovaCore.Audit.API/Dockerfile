@@ -1,6 +1,6 @@
 # Build from the repository root:
 #   docker build -f src/NovaCore.Audit.API/Dockerfile --secret id=nuget_token,env=NUGET_TOKEN .
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /app
 
 COPY ["Directory.Build.props", "Directory.Packages.props", "global.json", "nuget.config", "./"]
