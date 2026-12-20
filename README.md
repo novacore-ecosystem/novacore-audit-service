@@ -2,6 +2,11 @@
 
 Central audit log of NovaCore: consumes audit events from the services, stores them, lets operators follow how data changed and clean up what is too old.
 
+## Place in NovaCore
+**Serves:** operators in `nova-console` and, per tenant, admins in `nova-account`, who need to see who changed what and when.
+**Does not own:** producing the events; every other service publishes them.
+**Used by:** consumes audit events from all services, read by the two apps above.
+
 ## Run locally
 
 Needs the .NET 10 SDK, MongoDB and Kafka, and access to the `github-nova` package feed.
