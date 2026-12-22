@@ -12,7 +12,7 @@ public sealed class GetCleanupJobEndpoint : ICarterModule
         "As a platform operator, I read one cleanup rule with its schedule and next run.",
         "",
         "## Notes",
-        "- Requires permission `audit:manage`.",
+        "- Requires permission `audit-service:audit-logs:manage`.",
         "- Route values: `id`.",
         "- Platform operators only.",
     ];

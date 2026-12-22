@@ -12,7 +12,7 @@ public sealed class GetAuditLogEndpoint : ICarterModule
         "As an auditor, I open one audit entry to see who did what and which fields changed.",
         "",
         "## Notes",
-        "- Requires permission `audit:view`.",
+        "- Requires permission `audit-service:audit-logs:view`.",
         "- Route values: `id`.",
         "- Returns 404 when the entry does not exist or is outside the caller's tenant scope.",
     ];

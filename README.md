@@ -21,10 +21,10 @@ dotnet test
 
 | Route | Permission |
 |---|---|
-| `GET /audit-logs`, `/audit-logs/{id}`, `/audit-logs/history` | `audit:view` |
-| `GET /audit-logs/filters`, `/audit-logs/statistics`, `/audit-logs/storage` | `audit:view` |
-| `/cleanup-jobs` (create, change, enable, disable, run, delete, preview), `GET /cleanup-runs` | `audit:manage` |
-| `/deadletters` (read / retry) | `audit:view` / `audit:manage` |
+| `GET /audit-logs`, `/audit-logs/{id}`, `/audit-logs/history` | `audit-service:audit-logs:view` |
+| `GET /audit-logs/filters`, `/audit-logs/statistics`, `/audit-logs/storage` | `audit-service:audit-logs:view` |
+| `/cleanup-jobs` (create, change, enable, disable, run, delete, preview), `GET /cleanup-runs` | `audit-service:audit-logs:manage` |
+| `/deadletters` (read / retry) | `audit-service:audit-logs:view` / `audit-service:audit-logs:manage` |
 
 A token with a tenant sees only that tenant; cleanup and storage are for platform operators.
 

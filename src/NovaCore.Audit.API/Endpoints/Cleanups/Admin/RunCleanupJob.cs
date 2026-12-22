@@ -11,7 +11,7 @@ public sealed class RunCleanupJobEndpoint : ICarterModule
         "As a platform operator, I start a cleanup rule right now.",
         "",
         "## Notes",
-        "- Requires permission `audit:manage`.",
+        "- Requires permission `audit-service:audit-logs:manage`.",
         "- Route values: `id`.",
         "- Platform operators only. Returns 202 Accepted: the run executes in the background, follow it in the run history.",
         "- Fails with 409 when cleanup is turned off in the service settings.",

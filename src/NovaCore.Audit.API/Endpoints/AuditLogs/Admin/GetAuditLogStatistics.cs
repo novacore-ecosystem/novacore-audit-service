@@ -12,7 +12,7 @@ public sealed class GetAuditLogStatisticsEndpoint : ICarterModule
         "As an auditor, I see counts of audit entries for a period to spot unusual activity.",
         "",
         "## Notes",
-        "- Requires permission `audit:view`.",
+        "- Requires permission `audit-service:audit-logs:view`.",
         "- All filters are optional; `from` and `to` are UTC date-times.",
     ];
 

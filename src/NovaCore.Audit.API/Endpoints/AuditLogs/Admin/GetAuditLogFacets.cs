@@ -12,7 +12,7 @@ public sealed class GetAuditLogFacetsEndpoint : ICarterModule
         "As an auditor, I load the distinct services, entity types and actions to fill my filter dropdowns.",
         "",
         "## Notes",
-        "- Requires permission `audit:view`.",
+        "- Requires permission `audit-service:audit-logs:view`.",
         "- Use the returned values as inputs of the list and statistics filters.",
     ];
 

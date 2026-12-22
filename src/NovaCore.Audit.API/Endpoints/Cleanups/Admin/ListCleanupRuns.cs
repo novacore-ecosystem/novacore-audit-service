@@ -12,7 +12,7 @@ public sealed class ListCleanupRunsEndpoint : ICarterModule
         "As a platform operator, I review past cleanup runs and how many entries each deleted.",
         "",
         "## Notes",
-        "- Requires permission `audit:manage`.",
+        "- Requires permission `audit-service:audit-logs:manage`.",
         "- Platform operators only. Filter with `jobId` for one rule. `page` starts at 1, `pageSize` is 1 to 100.",
     ];
 

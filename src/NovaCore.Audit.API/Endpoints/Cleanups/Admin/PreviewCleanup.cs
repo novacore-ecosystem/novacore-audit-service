@@ -18,7 +18,7 @@ public sealed class PreviewCleanupEndpoint : ICarterModule
         "As a platform operator, I see how many entries a rule would delete before saving it.",
         "",
         "## Notes",
-        "- Requires permission `audit:manage`.",
+        "- Requires permission `audit-service:audit-logs:manage`.",
         "- Platform operators only. Nothing is deleted. `retentionDays` follows the same minimum as a real rule.",
     ];
 

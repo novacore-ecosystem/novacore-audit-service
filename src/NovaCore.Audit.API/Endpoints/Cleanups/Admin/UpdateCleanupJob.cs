@@ -20,7 +20,7 @@ public sealed class UpdateCleanupJobEndpoint : ICarterModule
         "As a platform operator, I change the name, retention, scope or schedule of a cleanup rule.",
         "",
         "## Notes",
-        "- Requires permission `audit:manage`.",
+        "- Requires permission `audit-service:audit-logs:manage`.",
         "- Route values: `id`.",
         "- Platform operators only. Same validation as create; `enabled` is changed with the enable and disable endpoints.",
     ];
