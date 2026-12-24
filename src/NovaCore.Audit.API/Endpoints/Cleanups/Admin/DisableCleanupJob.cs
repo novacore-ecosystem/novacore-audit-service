@@ -11,7 +11,7 @@ public sealed class DisableCleanupJobEndpoint : ICarterModule
         "As a platform operator, I pause a cleanup rule so its schedule stops firing.",
         "",
         "## Notes",
-        "- Requires permission `audit:manage`.",
+        "- Requires permission `audit-service:audit-logs:manage`.",
         "- Route values: `id`.",
         "- Platform operators only. The rule keeps its settings and can be enabled again.",
     ];

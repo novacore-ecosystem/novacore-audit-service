@@ -12,7 +12,7 @@ public sealed class GetAuditStorageEndpoint : ICarterModule
         "As a platform operator, I check how much audit data is stored.",
         "",
         "## Notes",
-        "- Requires permission `audit:view`.",
+        "- Requires permission `audit-service:audit-logs:view`.",
         "- Platform operators only; a caller that belongs to a tenant gets 403.",
     ];
 

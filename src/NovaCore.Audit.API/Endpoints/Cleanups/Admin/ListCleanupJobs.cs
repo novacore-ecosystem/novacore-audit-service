@@ -12,7 +12,7 @@ public sealed class ListCleanupJobsEndpoint : ICarterModule
         "As a platform operator, I list all cleanup rules.",
         "",
         "## Notes",
-        "- Requires permission `audit:manage`.",
+        "- Requires permission `audit-service:audit-logs:manage`.",
         "- Platform operators only.",
     ];
 

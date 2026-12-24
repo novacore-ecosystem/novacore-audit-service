@@ -1,0 +1,10 @@
+{
+  "added": [
+    { "key": "audit-service:audit-logs:view", "group": "audit", "providers": ["Role","User"] },
+    { "key": "audit-service:audit-logs:manage", "group": "audit", "providers": ["Role","User"] }
+  ],
+  "removed": [
+    "audit:view",
+    "audit:manage"
+  ]
+}

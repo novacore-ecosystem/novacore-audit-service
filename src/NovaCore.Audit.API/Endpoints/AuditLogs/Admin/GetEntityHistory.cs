@@ -12,7 +12,7 @@ public sealed class GetEntityHistoryEndpoint : ICarterModule
         "As an auditor, I read the full change history of one business object, newest first.",
         "",
         "## Notes",
-        "- Requires permission `audit:view`.",
+        "- Requires permission `audit-service:audit-logs:view`.",
         "- `rootType` and `rootId` are required. `page` starts at 1, `pageSize` is 1 to 100 (default 20).",
     ];
 
