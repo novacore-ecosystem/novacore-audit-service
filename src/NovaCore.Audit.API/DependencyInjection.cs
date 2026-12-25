@@ -149,6 +149,7 @@ public static class DependencyInjection
         var options = new DeadLetterEndpointOptions
         {
             Search = read,
+            Count = read,
             Get = read,
             Retry = retry,
             RetryMany = retry,
