@@ -51,7 +51,7 @@ public sealed class ApiCompositionTests
             .OfType<RouteEndpoint>()
             .Where(x => x.RoutePattern.RawText != "/health")
             .ToArray();
-        endpoints.Length.ShouldBe(21);
+        endpoints.Length.ShouldBe(22);
         foreach (var endpoint in endpoints)
             endpoint.Metadata
                 .GetMetadata<AuthorizationPolicy>()
