@@ -1,0 +1,13 @@
+{
+  "added": [
+    { "key": "audit-service:cleanup-jobs:view", "group": "audit", "providers": ["Role", "User"] },
+    { "key": "audit-service:cleanup-jobs:create", "group": "audit", "providers": ["Role", "User"] },
+    { "key": "audit-service:cleanup-jobs:update", "group": "audit", "providers": ["Role", "User"] },
+    { "key": "audit-service:cleanup-jobs:delete", "group": "audit", "providers": ["Role", "User"] },
+    { "key": "audit-service:cleanup-jobs:run", "group": "audit", "providers": ["Role", "User"] },
+    { "key": "audit-service:audit-logs:retry", "group": "audit", "providers": ["Role", "User"] }
+  ],
+  "removed": [
+    "audit-service:audit-logs:manage"
+  ]
+}

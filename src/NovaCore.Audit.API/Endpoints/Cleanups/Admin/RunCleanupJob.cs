@@ -11,7 +11,7 @@ public sealed class RunCleanupJobEndpoint : ICarterModule
         "As a platform operator, I start a cleanup rule right now.",
         "",
         "## Notes",
-        "- Requires permission `audit-service:audit-logs:manage`.",
+        "- Requires permission `audit-service:cleanup-jobs:run`.",
         "- Route values: `id`.",
         "- Platform operators only. Returns 202 Accepted: the run executes in the background, follow it in the run history.",
         "- Fails with 409 when cleanup is turned off in the service settings.",
@@ -29,7 +29,7 @@ public sealed class RunCleanupJobEndpoint : ICarterModule
             return ApiResponse<Guid>.Accepted(id);
         })
         .WithTags("Cleanups (Admin)")
-        .RequirePermissions(AuditPermissions.AuditLog.Manage)
+        .RequirePermissions(AuditPermissions.CleanupJob.Run)
         .WithSummary("Audit_RunCleanupJob")
         .WithDisplayName("Run Cleanup Job API")
         .WithDescription(API_DESC.JoinToString("\n"))

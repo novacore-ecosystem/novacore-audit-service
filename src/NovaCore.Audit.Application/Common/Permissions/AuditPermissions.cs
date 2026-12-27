@@ -9,7 +9,24 @@ public static class AuditPermissions
     {
         /// <summary>Read the audit log and dead letters</summary>
         public const string View = "audit-service:audit-logs:view";
-        /// <summary>Retry dead letters and manage cleanup jobs</summary>
-        public const string Manage = "audit-service:audit-logs:manage";
+        /// <summary>Run failed events again</summary>
+        public const string Retry = "audit-service:audit-logs:retry";
+    }
+
+    /// <summary>
+    /// Cleanup jobs
+    /// </summary>
+    public static class CleanupJob
+    {
+        /// <summary>Read</summary>
+        public const string View = "audit-service:cleanup-jobs:view";
+        /// <summary>Create</summary>
+        public const string Create = "audit-service:cleanup-jobs:create";
+        /// <summary>Change</summary>
+        public const string Update = "audit-service:cleanup-jobs:update";
+        /// <summary>Delete</summary>
+        public const string Delete = "audit-service:cleanup-jobs:delete";
+        /// <summary>Run now</summary>
+        public const string Run = "audit-service:cleanup-jobs:run";
     }
 }

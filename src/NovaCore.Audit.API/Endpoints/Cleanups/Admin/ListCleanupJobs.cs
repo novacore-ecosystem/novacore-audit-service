@@ -12,7 +12,7 @@ public sealed class ListCleanupJobsEndpoint : ICarterModule
         "As a platform operator, I list all cleanup rules.",
         "",
         "## Notes",
-        "- Requires permission `audit-service:audit-logs:manage`.",
+        "- Requires permission `audit-service:cleanup-jobs:view`.",
         "- Platform operators only.",
     ];
 
@@ -27,7 +27,7 @@ public sealed class ListCleanupJobsEndpoint : ICarterModule
             return ApiResponse<IReadOnlyList<CleanupJobDto>>.Ok(response);
         })
         .WithTags("Cleanups (Admin)")
-        .RequirePermissions(AuditPermissions.AuditLog.Manage)
+        .RequirePermissions(AuditPermissions.CleanupJob.View)
         .WithSummary("Audit_ListCleanupJobs")
         .WithDisplayName("List Cleanup Jobs API")
         .WithDescription(API_DESC.JoinToString("\n"))

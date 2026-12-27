@@ -11,7 +11,7 @@ public sealed class EnableCleanupJobEndpoint : ICarterModule
         "As a platform operator, I resume a paused cleanup rule.",
         "",
         "## Notes",
-        "- Requires permission `audit-service:audit-logs:manage`.",
+        "- Requires permission `audit-service:cleanup-jobs:update`.",
         "- Route values: `id`.",
         "- Platform operators only.",
     ];
@@ -28,7 +28,7 @@ public sealed class EnableCleanupJobEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Cleanups (Admin)")
-        .RequirePermissions(AuditPermissions.AuditLog.Manage)
+        .RequirePermissions(AuditPermissions.CleanupJob.Update)
         .WithSummary("Audit_EnableCleanupJob")
         .WithDisplayName("Enable Cleanup Job API")
         .WithDescription(API_DESC.JoinToString("\n"))

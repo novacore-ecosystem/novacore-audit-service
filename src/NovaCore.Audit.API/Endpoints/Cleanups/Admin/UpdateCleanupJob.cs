@@ -20,7 +20,7 @@ public sealed class UpdateCleanupJobEndpoint : ICarterModule
         "As a platform operator, I change the name, retention, scope or schedule of a cleanup rule.",
         "",
         "## Notes",
-        "- Requires permission `audit-service:audit-logs:manage`.",
+        "- Requires permission `audit-service:cleanup-jobs:update`.",
         "- Route values: `id`.",
         "- Platform operators only. Same validation as create; `enabled` is changed with the enable and disable endpoints.",
     ];
@@ -47,7 +47,7 @@ public sealed class UpdateCleanupJobEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Cleanups (Admin)")
-        .RequirePermissions(AuditPermissions.AuditLog.Manage)
+        .RequirePermissions(AuditPermissions.CleanupJob.Update)
         .WithSummary("Audit_UpdateCleanupJob")
         .WithDisplayName("Update Cleanup Job API")
         .WithDescription(API_DESC.JoinToString("\n"))

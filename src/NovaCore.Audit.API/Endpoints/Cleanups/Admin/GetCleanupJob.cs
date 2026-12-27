@@ -12,7 +12,7 @@ public sealed class GetCleanupJobEndpoint : ICarterModule
         "As a platform operator, I read one cleanup rule with its schedule and next run.",
         "",
         "## Notes",
-        "- Requires permission `audit-service:audit-logs:manage`.",
+        "- Requires permission `audit-service:cleanup-jobs:view`.",
         "- Route values: `id`.",
         "- Platform operators only.",
     ];
@@ -29,7 +29,7 @@ public sealed class GetCleanupJobEndpoint : ICarterModule
             return ApiResponse<CleanupJobDto>.Ok(response);
         })
         .WithTags("Cleanups (Admin)")
-        .RequirePermissions(AuditPermissions.AuditLog.Manage)
+        .RequirePermissions(AuditPermissions.CleanupJob.View)
         .WithSummary("Audit_GetCleanupJob")
         .WithDisplayName("Get Cleanup Job API")
         .WithDescription(API_DESC.JoinToString("\n"))

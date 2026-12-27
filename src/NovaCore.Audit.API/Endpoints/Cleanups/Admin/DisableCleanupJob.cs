@@ -11,7 +11,7 @@ public sealed class DisableCleanupJobEndpoint : ICarterModule
         "As a platform operator, I pause a cleanup rule so its schedule stops firing.",
         "",
         "## Notes",
-        "- Requires permission `audit-service:audit-logs:manage`.",
+        "- Requires permission `audit-service:cleanup-jobs:update`.",
         "- Route values: `id`.",
         "- Platform operators only. The rule keeps its settings and can be enabled again.",
     ];
@@ -28,7 +28,7 @@ public sealed class DisableCleanupJobEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Cleanups (Admin)")
-        .RequirePermissions(AuditPermissions.AuditLog.Manage)
+        .RequirePermissions(AuditPermissions.CleanupJob.Update)
         .WithSummary("Audit_DisableCleanupJob")
         .WithDisplayName("Disable Cleanup Job API")
         .WithDescription(API_DESC.JoinToString("\n"))

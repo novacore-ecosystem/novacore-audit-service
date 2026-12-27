@@ -12,7 +12,7 @@ public sealed class ListCleanupRunsEndpoint : ICarterModule
         "As a platform operator, I review past cleanup runs and how many entries each deleted.",
         "",
         "## Notes",
-        "- Requires permission `audit-service:audit-logs:manage`.",
+        "- Requires permission `audit-service:cleanup-jobs:view`.",
         "- Platform operators only. Filter with `jobId` for one rule. `page` starts at 1, `pageSize` is 1 to 100.",
     ];
 
@@ -33,7 +33,7 @@ public sealed class ListCleanupRunsEndpoint : ICarterModule
             return ApiResponse<PaginatedResult<CleanupRunDto>>.Ok(response);
         })
         .WithTags("Cleanups (Admin)")
-        .RequirePermissions(AuditPermissions.AuditLog.Manage)
+        .RequirePermissions(AuditPermissions.CleanupJob.View)
         .WithSummary("Audit_ListCleanupRuns")
         .WithDisplayName("List Cleanup Runs API")
         .WithDescription(API_DESC.JoinToString("\n"))

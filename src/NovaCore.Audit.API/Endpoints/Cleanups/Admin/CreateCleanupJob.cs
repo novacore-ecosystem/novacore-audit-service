@@ -21,7 +21,7 @@ public sealed class CreateCleanupJobEndpoint : ICarterModule
         "As a platform operator, I define a rule that deletes audit entries older than a retention period.",
         "",
         "## Notes",
-        "- Requires permission `audit-service:audit-logs:manage`.",
+        "- Requires permission `audit-service:cleanup-jobs:create`.",
         "- Platform operators only.",
         "- `name` is required (max 200). `retentionDays` cannot be lower than the configured minimum (30 by default).",
         "- `schedule` is optional: a five-field cron expression in UTC. Without it the job only runs on demand.",
@@ -51,7 +51,7 @@ public sealed class CreateCleanupJobEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Cleanups (Admin)")
-        .RequirePermissions(AuditPermissions.AuditLog.Manage)
+        .RequirePermissions(AuditPermissions.CleanupJob.Create)
         .WithSummary("Audit_CreateCleanupJob")
         .WithDisplayName("Create Cleanup Job API")
         .WithDescription(API_DESC.JoinToString("\n"))

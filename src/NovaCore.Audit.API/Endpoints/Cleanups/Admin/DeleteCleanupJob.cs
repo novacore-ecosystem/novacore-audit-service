@@ -11,7 +11,7 @@ public sealed class DeleteCleanupJobEndpoint : ICarterModule
         "As a platform operator, I remove a cleanup rule I no longer need.",
         "",
         "## Notes",
-        "- Requires permission `audit-service:audit-logs:manage`.",
+        "- Requires permission `audit-service:cleanup-jobs:delete`.",
         "- Route values: `id`.",
         "- Platform operators only. Past runs stay in the run history.",
     ];
@@ -28,7 +28,7 @@ public sealed class DeleteCleanupJobEndpoint : ICarterModule
             return ApiResponse<Guid>.Ok(id);
         })
         .WithTags("Cleanups (Admin)")
-        .RequirePermissions(AuditPermissions.AuditLog.Manage)
+        .RequirePermissions(AuditPermissions.CleanupJob.Delete)
         .WithSummary("Audit_DeleteCleanupJob")
         .WithDisplayName("Delete Cleanup Job API")
         .WithDescription(API_DESC.JoinToString("\n"))

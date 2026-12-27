@@ -18,7 +18,7 @@ public sealed class PreviewCleanupEndpoint : ICarterModule
         "As a platform operator, I see how many entries a rule would delete before saving it.",
         "",
         "## Notes",
-        "- Requires permission `audit-service:audit-logs:manage`.",
+        "- Requires permission `audit-service:cleanup-jobs:view`.",
         "- Platform operators only. Nothing is deleted. `retentionDays` follows the same minimum as a real rule.",
     ];
 
@@ -38,7 +38,7 @@ public sealed class PreviewCleanupEndpoint : ICarterModule
             return ApiResponse<CleanupPreviewDto>.Ok(response);
         })
         .WithTags("Cleanups (Admin)")
-        .RequirePermissions(AuditPermissions.AuditLog.Manage)
+        .RequirePermissions(AuditPermissions.CleanupJob.View)
         .WithSummary("Audit_PreviewCleanup")
         .WithDisplayName("Preview Cleanup API")
         .WithDescription(API_DESC.JoinToString("\n"))
